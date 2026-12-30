@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Bizcotela · Café y pastelería en Tacna</title>
+<meta name="description" content="Propuesta de sitio web 3D para La Bizcotela, café y pastelería en Los Álamos 1995, Tacna. Recorre el local, conoce al equipo y mira la carta.">
+<meta name="theme-color" content="#6d7961">
+<link rel="icon" href="marca/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--sage:#6d7961;--sage-d:#3f4a35;--sage-l:#dfe6d6;--cream:#f4ead6;--paper:#fbf6ea;--burg:#7a2c24;--honey:#c98b3e;--ink:#2a2a22;--r:22px;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,serif;line-height:1.02;letter-spacing:-.02em;font-weight:800}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--burg);outline-offset:3px;border-radius:6px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .8s}
+html.is-3d #gl{opacity:1}
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,44px);pointer-events:none}
+.nav>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.nav nav{display:flex;gap:6px;background:rgba(251,246,234,.88);backdrop-filter:blur(10px);padding:6px;border-radius:99px;box-shadow:0 4px 20px rgba(63,74,53,.18)}
+.nav nav a{padding:9px 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+@media(hover:hover){.nav nav a:hover{background:var(--sage);color:#fff}}
+.nav nav a.pedir{background:var(--burg);color:#fff}
+@media(max-width:720px){.nav nav a:not(.pedir){display:none}.brand span{display:none}}
+.prog{position:fixed;left:0;top:0;height:4px;width:calc(var(--p,0)*100%);background:var(--honey);z-index:40}
+/* recorrido */
+.story{height:900vh;position:relative;z-index:1}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mo3{position:absolute;left:clamp(16px,5vw,72px);bottom:clamp(24px,9vh,90px);max-width:min(460px,calc(100vw - 32px));background:rgba(251,246,234,.93);backdrop-filter:blur(14px);padding:26px 28px 28px;border-radius:var(--r) var(--r) var(--r) 6px;box-shadow:0 20px 50px rgba(40,50,30,.28);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.mo3.on{opacity:1;transform:none;pointer-events:auto}
+.mo3 h1,.mo3 h2{font-size:clamp(34px,5vw,58px);margin-bottom:10px;color:var(--sage-d)}
+.mo3 p{font-size:17px;color:#4b4b3e}
+.mo3 .hand{font-family:Caveat,cursive;font-size:26px;color:var(--burg);display:block;margin-bottom:4px;line-height:1}
+.mo3 .cta{margin-top:16px;display:inline-flex;gap:10px;flex-wrap:wrap}
+.mo3.r{left:auto;right:clamp(16px,5vw,72px);border-radius:var(--r) var(--r) 6px var(--r)}
+@media(max-width:720px){.mo3,.mo3.r{left:12px;right:12px;bottom:14px;max-width:none;padding:18px 20px 20px}.mo3 p{font-size:15px}}
+.btn{display:inline-block;padding:13px 22px;border-radius:99px;background:var(--sage);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:600 16px Figtree;transition:transform .16s var(--ease),background .2s;box-shadow:0 6px 16px rgba(63,74,53,.28)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--paper);color:var(--sage-d);box-shadow:inset 0 0 0 2px var(--sage)}
+.btn.burg{background:var(--burg)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--sage-d)}.btn.alt:hover{background:var(--sage-l)}.btn.burg:hover{background:#5d1f19}}
+.sdots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20}
+.sdots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1.5px rgba(63,74,53,.5);transition:transform .3s,background .3s}
+.sdots i.on{background:var(--burg);transform:scale(1.5)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);font-size:14px;transition:opacity .4s;pointer-events:none}
+html.no-3d .story{background:linear-gradient(var(--sage-l),var(--cream))}
+html.no-3d #gl{display:none}
+/* secciones */
+section.sec{position:relative;z-index:2;padding:clamp(70px,10vw,130px) clamp(18px,5vw,72px);background:var(--paper)}
+section.sec.sage{background:var(--sage);color:var(--cream)}
+.wrap{max-width:1180px;margin:0 auto}
+.sec h2{font-size:clamp(38px,6vw,76px);margin-bottom:14px}
+.sec .lead{font-size:19px;max-width:56ch;margin-bottom:34px;opacity:.9}
+.arch{border-radius:200px 200px 22px 22px}
+/* equipo */
+.crew{overflow-x:auto;display:flex;gap:18px;padding:30px 6px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--cream) transparent}
+.person{flex:0 0 clamp(190px,23vw,260px);scroll-snap-align:center;text-align:center;perspective:700px}
+.person .pic{height:clamp(300px,36vw,390px);background:linear-gradient(180deg,rgba(244,234,214,.22),rgba(244,234,214,.06));border-radius:130px 130px 18px 18px;display:flex;align-items:flex-end;justify-content:center;padding:18px 10px 10px;transition:transform .5s var(--ease),background .3s;transform-style:preserve-3d}
+.person img{max-height:100%;width:auto;filter:drop-shadow(0 14px 14px rgba(20,30,15,.4));transition:transform .5s var(--ease)}
+@media(hover:hover) and (pointer:fine){.person:hover .pic{background:rgba(244,234,214,.3)}.person:hover img{transform:translateY(-8px) scale(1.03)}}
+.person h3{font-size:22px;margin-top:14px;color:#fff}
+.person p{font-size:14px;opacity:.85}
+.note{font-size:14px;opacity:.8;margin-top:6px;max-width:70ch}
+/* carta */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{padding:10px 20px;border-radius:99px;border:2px solid var(--sage);background:transparent;color:var(--sage-d);font:600 16px Figtree;cursor:pointer;transition:background .2s,color .2s,transform .16s var(--ease)}
+.tab:active{transform:scale(.97)}
+.tab.on{background:var(--sage);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.item{background:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:0 2px 0 rgba(63,74,53,.08),0 8px 22px rgba(63,74,53,.08);display:flex;flex-direction:column;gap:6px}
+.item h3{font-size:21px;line-height:1.1}
+.item p{font-size:14.5px;color:#6a6a58;flex:1}
+.item .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.price{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;color:var(--burg)}
+.add{width:42px;height:42px;border-radius:50%;border:0;background:var(--sage);color:#fff;font-size:24px;cursor:pointer;transition:transform .16s var(--ease)}
+.add:active{transform:scale(.92)}
+.add small{font-size:0}
+.opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.opts span{font-size:12.5px;background:var(--sage-l);color:var(--sage-d);padding:3px 9px;border-radius:99px}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--burg);background:#f3dcd8;padding:2px 10px;border-radius:99px}
+.cartbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,120px);z-index:50;background:var(--sage-d);color:#fff;padding:10px 12px 10px 22px;border-radius:99px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 34px rgba(0,0,0,.3);transition:transform .45s var(--ease);max-width:calc(100vw - 20px)}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar b{font-family:'Bricolage Grotesque';font-size:20px}
+.cartbar .btn{background:#2f8f4e;padding:11px 20px}
+.cartbar button.x{background:none;border:0;color:#fff;opacity:.7;cursor:pointer;font-size:14px;text-decoration:underline}
+.cartlist{margin-top:30px;background:#fff;border-radius:var(--r);padding:20px 22px;max-width:560px;display:none}
+.cartlist.show{display:block}
+.cartlist li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #d8d2c0;list-style:none}
+.cartlist ul{margin:10px 0}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--sage);background:none;cursor:pointer;font-weight:700}
+.disc{font-size:13.5px;color:#7a7a66;margin-top:18px;max-width:75ch}
+/* reseñas */
+.nfc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+@media(max-width:820px){.nfc{grid-template-columns:1fr}}
+.card3d{aspect-ratio:1.586;max-width:420px;border-radius:20px;background:linear-gradient(135deg,#7f8c70,#4c5a40);color:var(--cream);padding:26px;position:relative;box-shadow:0 28px 50px rgba(30,40,20,.4);transform:rotate(-5deg);transition:transform .6s var(--ease)}
+@media(hover:hover){.card3d:hover{transform:rotate(0) scale(1.03)}}
+.card3d img{width:62px;height:62px;border-radius:50%}
+.card3d strong{display:block;font-family:'Bricolage Grotesque';font-size:28px;margin-top:22px}
+.card3d span{font-size:14px;opacity:.85}
+.card3d svg{position:absolute;right:22px;bottom:22px;width:54px;height:54px;opacity:.9}
+.stars{color:var(--honey);font-size:26px;letter-spacing:3px}
+.steps li{margin:10px 0 0 22px}
+/* ubicación */
+.loc{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(22px,4vw,56px)}
+@media(max-width:820px){.loc{grid-template-columns:1fr}}
+.map{border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(63,74,53,.22);min-height:340px;background:var(--sage-l)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+.facts{display:grid;gap:14px;margin-top:20px}
+.facts div{background:#fff;border-radius:16px;padding:14px 18px}
+.facts b{display:block;font-family:'Bricolage Grotesque';font-size:18px}
+footer{position:relative;z-index:2;background:var(--sage-d);color:var(--cream);padding:46px clamp(18px,5vw,72px);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{width:64px;height:64px;border-radius:50%}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;z-index:60;opacity:0;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;font-weight:600}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* galería de historias */
+.reel{overflow-x:auto;display:flex;gap:16px;padding:10px 4px 30px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.reel::-webkit-scrollbar{display:none}
+.reel.drag{cursor:grabbing;scroll-snap-type:none}
+.st{flex:0 0 clamp(210px,24vw,290px);aspect-ratio:9/14;border-radius:22px;overflow:hidden;position:relative;scroll-snap-align:start;border:0;padding:0;background:var(--sage-d);cursor:pointer;box-shadow:0 14px 30px rgba(63,74,53,.25);transition:transform .45s var(--ease)}
+.st img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--ease);user-select:none;-webkit-user-drag:none}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(30,25,15,.7))}
+.st span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font:800 22px/1.05 'Bricolage Grotesque';text-align:left}
+.st small{display:block;font:600 13px Figtree;opacity:.85;margin-bottom:3px}
+@media(hover:hover) and (pointer:fine){.st:hover{transform:translateY(-8px) rotate(-1deg)}.st:hover img{transform:scale(1.14)}}
+.reelnav{display:flex;gap:10px;margin-top:4px}
+.reelnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sage);background:none;color:var(--sage-d);font-size:20px;cursor:pointer;transition:background .2s,color .2s,transform .16s var(--ease)}
+.reelnav button:active{transform:scale(.94)}
+@media(hover:hover){.reelnav button:hover{background:var(--sage);color:#fff}}
+.viewer{position:fixed;inset:0;z-index:80;background:rgba(20,24,16,.94);display:none;align-items:center;justify-content:center}
+.viewer.on{display:flex}
+.vbox{position:relative;height:min(92vh,880px);aspect-ratio:9/14;max-width:96vw;border-radius:22px;overflow:hidden;background:#000;touch-action:pan-y}
+.vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 6s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.vbar{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:3}
+.vbar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.vbar i b{display:block;height:100%;width:0;background:#fff}
+.vbar i.done b{width:100%}
+.vbar i.cur b{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.vcap{position:absolute;left:18px;bottom:20px;z-index:3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);font:800 26px 'Bricolage Grotesque'}
+.vcap small{display:block;font:600 14px Figtree}
+.vx{position:absolute;top:16px;right:16px;z-index:90;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}
+.vtap{position:absolute;top:0;bottom:0;width:40%;z-index:2;background:none;border:0;cursor:pointer}
+.vtap.l{left:0}.vtap.r{right:0}
+@media(prefers-reduced-motion:reduce){.vbox img,.vbar i.cur b{animation:none}.vbar i.cur b{width:100%}}
+
+/* equipo 3D */
+.stage3{position:relative;height:min(58vh,520px);perspective:1500px;margin-top:10px;touch-action:pan-y;user-select:none;cursor:grab}
+.stage3.drag{cursor:grabbing}
+.stage3::before{content:"";position:absolute;left:50%;bottom:7%;width:min(980px,92%);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(244,234,214,.3),transparent 75%);filter:blur(6px)}
+.stage3::after{content:"";position:absolute;left:50%;bottom:4%;width:min(760px,80%);height:3px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--cream),transparent);opacity:.6}
+.mdl{position:absolute;left:50%;bottom:7%;height:88%;aspect-ratio:var(--ar);margin-left:calc(var(--ar)*-43%);transform-style:preserve-3d;will-change:transform,opacity,filter;transition:transform .85s var(--ease),opacity .6s,filter .6s;pointer-events:none}
+.mdl img{height:100%;width:auto;display:block;filter:drop-shadow(0 28px 22px rgba(20,30,15,.5));animation:idle 4.6s ease-in-out infinite;transform-origin:50% 100%}
+.mdl:nth-child(2n) img{animation-delay:-1.8s}.mdl:nth-child(3n) img{animation-delay:-3s}
+@keyframes idle{50%{transform:translateY(-6px) rotate(.6deg)}}
+.mdl.act{z-index:5}
+.who{text-align:center;margin-top:18px;min-height:96px}
+.who .role{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--cream);color:var(--sage-d);font:700 13px Figtree,sans-serif}
+.who h3{font:800 clamp(30px,4vw,46px)/1.05 'Bricolage Grotesque',serif;color:#fff;margin:10px 0 4px}
+.who p{color:var(--cream);opacity:.9;font-size:16px;max-width:520px;margin:0 auto}
+.nav3{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:20px}
+.nav3 button{width:52px;height:52px;border-radius:50%;border:2px solid var(--cream);background:rgba(63,74,53,.5);color:var(--cream);font-size:24px;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.nav3 button:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.nav3 button:hover{background:var(--cream);color:var(--sage-d)}}
+.nav3 .dots{display:flex;gap:8px}.nav3 .dots i{width:9px;height:9px;border-radius:50%;background:rgba(244,234,214,.3);transition:all .3s}.nav3 .dots i.on{background:var(--cream);width:26px;border-radius:9px}
+.hint3{text-align:center;opacity:.8;font-size:13px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.mdl,.mdl img{transition:none;animation:none}}
+.bizco{display:block;overflow:visible}
+.bizco .wave{transform-origin:56px 222px;animation:wv 1.5s ease-in-out infinite}
+.bizco .eyes{transform-origin:150px 208px;animation:bl 5s infinite}
+.bizco .hat{transform-origin:150px 128px;animation:hb 3s ease-in-out infinite}
+@keyframes wv{50%{transform:rotate(-16deg)}}@keyframes bl{94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}@keyframes hb{50%{transform:rotate(1.5deg) translateY(-2px)}}
+.mo3 .mb{position:absolute;right:-18px;top:-118px;width:120px;pointer-events:none;animation:fl 3.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.card3d .mb{position:absolute;left:-46px;bottom:-26px;width:110px}
+footer .mb{width:70px}
+@media(max-width:720px){.mo3 .mb{width:84px;top:-84px;right:6px}}
+@media(prefers-reduced-motion:reduce){.bizco *,.mo3 .mb{animation:none!important}}
+
+/* platos estrella */
+.sh{position:relative;z-index:2;height:calc(var(--n)*62vh + 100vh);background:#f59e0b}
+.shpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg,#f59e0b);transition:background-color .9s var(--ease);color:var(--fg,#fff)}
+.shpin.dk{--fg:#2a1a0e}
+.shpin::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(255,255,255,.28),transparent 70%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.28),transparent 60%)}
+.shdisc{position:absolute;left:50%;top:50%;width:min(62vw,76vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-52%);background:color-mix(in srgb,var(--bg,#f59e0b) 62%,#000);opacity:.55;transition:background-color .9s var(--ease)}
+.sl{position:absolute;inset:0;pointer-events:none}
+.sl .word{position:absolute;left:0;right:0;top:37%;transform:translateY(-50%) translateX(var(--wx,0));text-align:center;font:800 min(19vw,calc(150vw/var(--len))) /1 'Bricolage Grotesque',sans-serif;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;color:var(--fg,#fff);opacity:0;transition:transform 1s var(--ease),opacity .7s}
+.sl .plate{position:absolute;left:50%;top:50%;width:min(54vw,66vh,720px);transform:translate(-50%,-50%) translate(var(--px,0),var(--py,0)) rotate(var(--pr,0deg)) scale(var(--ps,1));opacity:0;transition:transform 1.05s var(--ease),opacity .6s;filter:drop-shadow(0 34px 30px rgba(0,0,0,.45))}
+.sl .plate img{width:100%;display:block;animation:pfl 6s ease-in-out infinite}
+@keyframes pfl{50%{transform:translateY(-10px) rotate(.8deg)}}
+.sl .ing{position:absolute;left:var(--l);top:var(--t);width:var(--w);transform:translate(var(--ix,0),var(--iy,0)) rotate(var(--ir,0deg)) scale(var(--is,1));opacity:0;transition:transform 1.1s var(--ease),opacity .6s;transition-delay:var(--dl,0s)}
+.sl .ing img{width:100%;display:block;filter:drop-shadow(0 16px 14px rgba(0,0,0,.4));animation:ifl var(--fd,5s) ease-in-out infinite;animation-delay:var(--fa,0s)}
+@keyframes ifl{50%{transform:translateY(-14px) rotate(6deg)}}
+.sl.act .word{opacity:.92;--wx:0}
+.sl.act .plate{opacity:1}
+.sl.act .ing{opacity:1}
+.sl.before .word{--wx:-30vw}.sl.after .word{--wx:30vw}
+.sl.before .plate{--px:-62vw;--pr:-24deg;--ps:.7}.sl.after .plate{--px:62vw;--pr:24deg;--ps:.7}
+.sl.before .ing{--ix:-60vw;--ir:-90deg;--is:.4}.sl.after .ing{--ix:60vw;--ir:90deg;--is:.4}
+.sl .info{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(86px,13vh,120px);max-width:min(400px,86vw);opacity:0;transform:translateY(18px);transition:opacity .6s .25s,transform .7s var(--ease) .25s;pointer-events:none}
+.sl.act .info{opacity:1;transform:none;pointer-events:auto}
+.info .chip{display:inline-block;padding:5px 14px;border-radius:99px;background:rgba(0,0,0,.28);color:#fff;font:700 13px Figtree;margin-bottom:10px}
+.shpin.dk .info .chip{background:rgba(255,255,255,.55);color:#2a1a0e}
+.info h2{font-size:clamp(28px,3.6vw,48px);margin:0 0 8px;color:var(--fg,#fff)}
+.info p{font-size:15px;opacity:.95;margin-bottom:14px}
+.info .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.info .pr{font:800 26px 'Bricolage Grotesque'}
+.info .btn{background:#fff;color:#2a1a0e;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.shpin.dk .info .btn{background:#2a1a0e;color:#fff}
+.shctl{position:absolute;right:clamp(18px,4vw,60px);bottom:clamp(22px,5vh,46px);display:flex;align-items:center;gap:14px;z-index:5}
+.shctl button.arr{width:50px;height:50px;border-radius:50%;border:2px solid currentColor;background:rgba(0,0,0,.12);color:inherit;font-size:22px;cursor:pointer;transition:transform .16s var(--ease),background .2s}
+.shctl button.arr:active{transform:scale(.94)}
+@media(hover:hover){.shctl button.arr:hover{background:rgba(255,255,255,.3)}}
+.shctr{font:800 20px 'Bricolage Grotesque';min-width:74px;text-align:center}
+.shdots{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;z-index:5;max-width:92vw;flex-wrap:wrap;justify-content:center}
+.shdots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:currentColor;opacity:.35;cursor:pointer;transition:width .3s var(--ease),opacity .3s}
+.shdots button.on{width:26px;opacity:1}
+.shhead{position:absolute;left:clamp(18px,5vw,72px);top:84px;font:600 14px Figtree;opacity:.9;z-index:4}
+.shdrag{position:absolute;right:clamp(18px,4vw,60px);top:90px;font:600 13px Figtree;opacity:.85;z-index:4}
+@media(max-width:720px){.sl .plate{width:86vw;top:44%}.sl .info{bottom:96px;max-width:none;right:18px}.shctl{bottom:44px}.shdots{bottom:14px}.sl .word{top:25%}.shdrag{display:none}.shdisc{width:90vw;top:44%}}
+@media(prefers-reduced-motion:reduce){.sl .plate img,.sl .ing img{animation:none}}
+
+/* Bizco acompaña */
+.pz{position:fixed;right:max(10px,calc((100vw - 1180px)/2 - 120px));top:0;z-index:45;width:104px;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.pz.on{opacity:1}
+.pz .body{pointer-events:auto;cursor:pointer;display:block;transform-origin:50% 100%;transition:transform .25s var(--ease)}
+.pz svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 12px rgba(40,50,30,.3))}
+.pz .body:active{transform:scale(.94)}
+.pz.hop .body{animation:hop .55s var(--ease)}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) scale(1.06,.94)}}
+.pz .bub{position:absolute;right:88%;bottom:66%;width:max-content;max-width:200px;padding:10px 14px;border-radius:18px 18px 4px 18px;background:var(--paper);color:var(--sage-d);border:2px solid var(--sage-d);font:600 14px/1.35 Figtree,sans-serif;box-shadow:0 4px 0 var(--sage-d);opacity:0;transform:translateY(8px) scale(.94);transform-origin:100% 100%;transition:opacity .25s var(--ease),transform .3s var(--ease);pointer-events:none}
+.pz.talk .bub{opacity:1;transform:none}
+.pz.walk .legs{animation:walk .28s linear infinite;transform-origin:150px 300px;transform-box:view-box}
+@keyframes walk{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(max-width:1250px){.pz{width:84px}}
+@media(max-width:700px){.pz{width:62px;right:4px}.pz .bub{max-width:160px;font-size:12.5px;right:70%}}
+@media(prefers-reduced-motion:reduce){.pz .body,.pz.hop .body{animation:none!important}}
+@media(max-width:720px){.hint{display:none}}
+.sdots{transition:opacity .3s}.sdots.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="prog" id="prog"></div>
+<header class="nav">
+  <a class="brand" href="#recorrido"><img src="marca/logo.jpg" alt="Logo La Bizcotela"><span>La Bizcotela</span></a>
+  <nav aria-label="Principal"><a href="#platos">Platos</a><a href="#horno">Del horno</a><a href="#equipo">Equipo</a><a href="#carta">Carta</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a><a class="pedir" href="#carta">Pedir</a></nav>
+</header>
+
+<div class="sdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="story" id="recorrido">
+ <div class="pin">
+  <article class="mo3 on">
+   <span class="hand">café · pastelería · Tacna</span>
+   <span class="mb"><svg class="bizco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg>
+</span><h1>La Bizcotela</h1>
+   <p>Postres hechos con calma, pan de masa madre y café caliente. Baja por la página y entra: la puerta está abierta.</p>
+   <div class="cta"><a class="btn" href="#carta">Ver la carta</a><a class="btn alt" href="#ubicacion">Cómo llegar</a></div>
+  </article>
+  <article class="mo3 r"><span class="hand">Los Álamos 1995</span><h2>Esta es la puerta</h2><p>Toldo a rayas, ventanales y la pizarra de la vereda. Así la reconoces desde la calle.</p></article>
+  <article class="mo3"><span class="hand">pasa, pasa</span><h2>El salón</h2><p>Al entrar, a tu izquierda, el estante grande de panes. Piso de cerámica con dibujos, sillas blancas, mesas de madera y lámparas de mimbre.</p></article>
+  <article class="mo3 r"><span class="hand">para quedarse un rato</span><h2>Mesas para conversar</h2><p>Un café, un croissant y nadie apurándote. Aquí se viene a sentarse.</p></article>
+  <article class="mo3"><span class="hand">lo primero que miras</span><h2>La vitrina</h2><p>Cheesecake de maracuyá, tartaletas, éclairs, macarons, croissants y tortas. Todo del día.</p></article>
+  <article class="mo3 r"><span class="hand">buen café</span><h2>La barra</h2><p>Americano, latte, caramel latte y los que pidas. Se sirven en tazas con nuestro logo.</p></article>
+  <article class="mo3"><span class="hand">masa madre</span><h2>Pizzas, spring rolls y sánguches</h2><p>Del horno a la mesa: pizzas de masa madre, baguettinos, miga y salchipapas.</p></article>
+  <article class="mo3 r"><span class="hand">tu turno</span><h2>Mira la carta y pide</h2><p>Arma tu pedido y lo mandas por WhatsApp, o pasa por la tienda.</p><div class="cta"><a class="btn burg" href="#carta">Ir a la carta</a><a class="btn alt" href="#equipo">Conocer al equipo</a></div></article>
+  <div class="hint">↓ sigue bajando</div>
+ </div>
+</div>
+
+<section class="sh" data-say="¡Mira los platos estrella!" id="platos" aria-label="Platos estrella"><div class="shpin" id="shpin">
+  <div class="shdisc"></div><div class="shhead">Platos estrella</div><div class="shdrag">Arrastra o usa las flechas</div>
+  <div id="shslides"></div>
+  <div class="shctl"><button class="arr" id="shp" aria-label="Plato anterior">←</button><span class="shctr" id="shc">01 / 18</span><button class="arr" id="shn" aria-label="Plato siguiente">→</button></div>
+  <div class="shdots" id="shd"></div>
+</div></section>
+
+<section class="sec" data-say="Todo hecho con calma." id="horno" style="background:var(--cream)">
+ <div class="wrap">
+  <h2>Lo que sale del horno</h2>
+  <p class="lead">Desliza y mira lo que preparan cada día: panes, postres, pizzas y sánguches. Toca una foto para verla en grande.</p>
+  <div class="reel" id="reel"><button class="st" aria-label="Ver Fiestas con tortas"><img src="assets/hist/fiestas.jpg" alt="Fiestas con tortas" loading="lazy" draggable="false"><span><small>Tortas</small>Fiestas con tortas</span></button><button class="st" aria-label="Ver Torta de pera"><img src="assets/hist/torta-pera.jpg" alt="Torta de pera" loading="lazy" draggable="false"><span><small>Tortas</small>Torta de pera</span></button><button class="st" aria-label="Ver Charlotte de fresa"><img src="assets/hist/charlotte.jpg" alt="Charlotte de fresa" loading="lazy" draggable="false"><span><small>Tortas</small>Charlotte de fresa</span></button><button class="st" aria-label="Ver Tronco de lúcuma"><img src="assets/hist/tronco-lucuma.jpg" alt="Tronco de lúcuma" loading="lazy" draggable="false"><span><small>Tortas</small>Tronco de lúcuma</span></button><button class="st" aria-label="Ver Pizza peperoni"><img src="assets/hist/pizza-peperoni.jpg" alt="Pizza peperoni" loading="lazy" draggable="false"><span><small>Pizzas</small>Pizza peperoni</span></button><button class="st" aria-label="Ver Pizza tropical"><img src="assets/hist/pizza-tropical.jpg" alt="Pizza tropical" loading="lazy" draggable="false"><span><small>Pizzas</small>Pizza tropical</span></button><button class="st" aria-label="Ver Sánguche lomo guacamolero"><img src="assets/hist/lomo-guacamolero.jpg" alt="Sánguche lomo guacamolero" loading="lazy" draggable="false"><span><small>Sánguches</small>Sánguche lomo guacamolero</span></button><button class="st" aria-label="Ver Escalopín de lomo"><img src="assets/hist/escalopin.jpg" alt="Escalopín de lomo" loading="lazy" draggable="false"><span><small>Sánguches</small>Escalopín de lomo</span></button><button class="st" aria-label="Ver Hogaza de aceituna"><img src="assets/hist/hogaza.jpg" alt="Hogaza de aceituna" loading="lazy" draggable="false"><span><small>Panes</small>Hogaza de aceituna</span></button><button class="st" aria-label="Ver Croissants"><img src="assets/hist/croissants.jpg" alt="Croissants" loading="lazy" draggable="false"><span><small>Panes</small>Croissants</span></button><button class="st" aria-label="Ver Pan brioche"><img src="assets/hist/brioche.jpg" alt="Pan brioche" loading="lazy" draggable="false"><span><small>Panes</small>Pan brioche</span></button><button class="st" aria-label="Ver Medias lunas"><img src="assets/hist/medias-lunas.jpg" alt="Medias lunas" loading="lazy" draggable="false"><span><small>Postres</small>Medias lunas</span></button><button class="st" aria-label="Ver Croissant de pistacho"><img src="assets/hist/croissant-pistacho.jpg" alt="Croissant de pistacho" loading="lazy" draggable="false"><span><small>Postres</small>Croissant de pistacho</span></button><button class="st" aria-label="Ver Mousse de mango"><img src="assets/hist/mousse-mango.jpg" alt="Mousse de mango" loading="lazy" draggable="false"><span><small>Postres</small>Mousse de mango</span></button><button class="st" aria-label="Ver Alfajores argentinos"><img src="assets/hist/alfajores.jpg" alt="Alfajores argentinos" loading="lazy" draggable="false"><span><small>Postres</small>Alfajores argentinos</span></button><button class="st" aria-label="Ver Galletones"><img src="assets/hist/galletones.jpg" alt="Galletones" loading="lazy" draggable="false"><span><small>Postres</small>Galletones</span></button><button class="st" aria-label="Ver Queque inglés"><img src="assets/hist/queque.jpg" alt="Queque inglés" loading="lazy" draggable="false"><span><small>Postres</small>Queque inglés</span></button></div>
+  <div class="reelnav"><button id="rprev" aria-label="Anterior">←</button><button id="rnext" aria-label="Siguiente">→</button></div>
+  <p class="note" style="color:var(--sage-d)">Fotos tomadas de las historias destacadas de @labizcotela.oficial (Instagram), usadas como referencia en esta propuesta.</p>
+ </div>
+</section>
+
+<section class="sec sage" data-say="¡Ellos te atienden! Conócelos." id="equipo">
+ <div class="wrap">
+  <h2>El equipo detrás de la barra</h2>
+  <p class="lead">Las personas que te atienden, hechas figura 3D. Arrastra a los lados para conocer a todo el equipo.</p>
+  <div class="stage3" id="stage3" role="group" aria-label="Equipo de La Bizcotela, desliza a los lados"><figure class="mdl" style="--ar:0.4413"><img src="assets/staff1.png" alt="Figura 3D del integrante 1 del equipo" width="417" height="945" draggable="false"></figure><figure class="mdl" style="--ar:0.3826"><img src="assets/staff2.png" alt="Figura 3D del integrante 2 del equipo" width="383" height="1001" draggable="false"></figure><figure class="mdl" style="--ar:0.3953"><img src="assets/staff3.png" alt="Figura 3D del integrante 3 del equipo" width="385" height="974" draggable="false"></figure><figure class="mdl" style="--ar:0.4337"><img src="assets/staff4.png" alt="Figura 3D del integrante 4 del equipo" width="425" height="980" draggable="false"></figure><figure class="mdl" style="--ar:0.4457"><img src="assets/staff5.png" alt="Figura 3D del integrante 5 del equipo" width="431" height="967" draggable="false"></figure><figure class="mdl" style="--ar:0.4237"><img src="assets/staff6.png" alt="Figura 3D del integrante 6 del equipo" width="419" height="989" draggable="false"></figure><figure class="mdl" style="--ar:0.5154"><img src="assets/staff7.png" alt="Figura 3D del integrante 7 del equipo" width="502" height="974" draggable="false"></figure><figure class="mdl" style="--ar:0.4587"><img src="assets/staff8.png" alt="Figura 3D del integrante 8 del equipo" width="450" height="981" draggable="false"></figure><figure class="mdl" style="--ar:0.3996"><img src="assets/staff9.png" alt="Figura 3D del integrante 9 del equipo" width="404" height="1011" draggable="false"></figure></div>
+  <div class="who" id="who" aria-live="polite"><span class="role"></span><h3></h3><p></p></div>
+  <div class="nav3"><button type="button" id="pv" aria-label="Anterior">‹</button><div class="dots" id="dots"></div><button type="button" id="nx" aria-label="Siguiente">›</button></div>
+  <p class="hint3">Arrastra, usa las flechas o el teclado ← →</p>
+  <p class="note">Figuras generadas con IA a partir del equipo. Nombres y cargos se completan con el local antes de publicar.</p>
+ </div>
+</section>
+
+<section class="sec" data-say="Arma tu pedido aquí." id="carta">
+ <div class="wrap">
+  <h2>La carta</h2>
+  <p class="lead">Elige lo que se te antoje y envía el pedido por WhatsApp. Si prefieres, ven y lo pides en la barra.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="menu" id="menu"></div>
+  <div class="cartlist" id="cartlist"><h3>Tu pedido</h3><ul id="cartul"></ul><p><b>Total de referencia: S/ <span id="carttotal">0</span></b></p></div>
+  <p class="disc">Precios de referencia tomados de una foto de la carta (2023); confirma disponibilidad y precio vigente con el local. Las opciones (sabores, rellenos) se eligen al hacer el pedido.</p>
+ </div>
+</section>
+
+<section class="sec sage" data-say="Una tarjeta en la mesa y listo." id="resenas">
+ <div class="wrap nfc">
+  <div>
+   <h2>Tu mejor publicidad, a un toque</h2>
+   <p class="lead">Una tarjeta NFC en cada mesa: el cliente apoya el celular y llega directo a dejar su reseña en Google Maps. Más reseñas, mejor posición.</p>
+   <ol class="steps"><li>Apoya el celular sobre la tarjeta.</li><li>Se abre La Bizcotela en Google Maps.</li><li>Deja sus estrellas y un comentario.</li></ol>
+   <p class="note">Ejemplo ilustrativo de la tarjeta; el diseño final y el enlace se configuran con el local.</p>
+  </div>
+  <div style="display:grid;place-items:center">
+   <div class="card3d"><span class="mb"><svg class="bizco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg>
+</span><img src="marca/logo.jpg" alt=""><strong>¿Te gustó?</strong><span>Acerca tu celular y cuéntanos</span><div class="stars" aria-hidden="true">★★★★★</div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M18 22c8 6 8 14 0 20M30 14c13 10 13 26 0 36M42 6c18 14 18 38 0 52"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" data-say="Te esperamos en Los Álamos 1995." id="ubicacion">
+ <div class="wrap loc">
+  <div>
+   <h2>Ven a vernos</h2>
+   <p class="lead">Estamos en el corazón de Los Álamos, en Tacna.</p>
+   <div class="facts">
+    <div><b>Dirección</b>Los Álamos 1995, Tacna 23003</div>
+    <div><b>Horario</b>Todos los días, 8:00 a. m. a 11:00 p. m.</div>
+    <div><b>Otra sede</b>Av. San Martín 458, Tacna</div>
+    <div><b>Teléfono</b><a href="tel:+51958166226">958 166 226</a></div>
+    <div><b>Rango de precios</b>S/ 20 – 80 por persona (referencial)</div>
+   </div>
+   <p style="margin-top:18px"><a class="btn alt" target="_blank" rel="noopener" href="https://www.instagram.com/labizcotela.oficial/">Instagram</a> <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=La+Bizcotela+Los+%C3%81lamos+1995+Tacna">Abrir en Google Maps</a></p>
+  </div>
+  <div class="map"><iframe title="Mapa de La Bizcotela en Tacna" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=La%20Bizcotela%20Los%20%C3%81lamos%201995%20Tacna&z=16&output=embed"></iframe></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div style="display:flex;gap:16px;align-items:center"><span class="mb"><svg class="bizco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg>
+</span><img src="marca/logo.jpg" alt="La Bizcotela"><div><b style="font-family:'Bricolage Grotesque';font-size:20px">La Bizcotela</b><br>Café · Pastelería · Tacna</div></div>
+  <p style="max-width:56ch;opacity:.85">Propuesta de diseño web 3D creada por Vitruvio. No es el sitio oficial de La Bizcotela: logo, fotos y carta pertenecen al negocio y se usan como referencia.</p>
+ </div>
+</footer>
+
+<div class="cartbar" id="cartbar"><span><b id="cn">0</b> productos · S/ <b id="ct">0</b></span><button class="x" id="cclear">Vaciar</button><a class="btn" id="cwa" href="#carta" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+<div class="viewer" id="viewer" role="dialog" aria-label="Galería de fotos"><button class="vx" id="vx" aria-label="Cerrar">✕</button><div class="vbox" id="vbox"><div class="vbar" id="vbar"></div><img id="vimg" alt=""><div class="vcap" id="vcap"></div><button class="vtap l" id="vl" aria-label="Anterior"></button><button class="vtap r" id="vr" aria-label="Siguiente"></button></div></div>
+<div class="pz" id="pz"><div class="bub" role="status"></div><div class="body" role="button" tabindex="0" aria-label="Bizco, la mascota. Toca para que hable"><span style="display:block"><svg class="bizco" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg>
+</span></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.__REEL=[["fiestas", "Fiestas con tortas", "Tortas"], ["torta-pera", "Torta de pera", "Tortas"], ["charlotte", "Charlotte de fresa", "Tortas"], ["tronco-lucuma", "Tronco de lúcuma", "Tortas"], ["pizza-peperoni", "Pizza peperoni", "Pizzas"], ["pizza-tropical", "Pizza tropical", "Pizzas"], ["lomo-guacamolero", "Sánguche lomo guacamolero", "Sánguches"], ["escalopin", "Escalopín de lomo", "Sánguches"], ["hogaza", "Hogaza de aceituna", "Panes"], ["croissants", "Croissants", "Panes"], ["brioche", "Pan brioche", "Panes"], ["medias-lunas", "Medias lunas", "Postres"], ["croissant-pistacho", "Croissant de pistacho", "Postres"], ["mousse-mango", "Mousse de mango", "Postres"], ["alfajores", "Alfajores argentinos", "Postres"], ["galletones", "Galletones", "Postres"], ["queque", "Queque inglés", "Postres"]];
+const WA='51958166226';
+const MENU={
+ 'Pizzas':{note:'Masa madre',items:[['Americana',35],['Vegetariana',37],['Margarita',36],['Hawaiana',39],['Tropical',41],['Diabla',42],['Quatro Quesos',43],['Argentina',46],['Peperoni',46],['Lomo Saltado',49],['Bizcotela',52,'La de la casa'],['Carnívora',53],['La Brava',58],['La Glotona',60]]},
+ 'Spring rolls y pan':{items:[['Spring rolls Capresse (6 un.)',23],['Spring rolls Mixto (6 un.)',25],['Spring rolls Lomo (6 un.)',27],['Pan al ajo',13,'Amor sin beso… pizza sin queso']]},
+ 'Postres':{items:[['Cheesecake',15,'Horneado, de maracuyá'],['Supreme',14,'Manzana y limón · maracumango'],['Ópera',14,'Clásica o de fresa'],['San Honoré',14],['Tartaleta',14,'Fresa, limón, mango, pavlova o frutos de estación'],['Mousse',9,'Mango, princesa o mocaccino'],['Éclair',7,'Avellanas, caramelo o chocolate'],['Brownie',8],['Alfajor argentino',5],['Profiteroles',4.5],['Media luna',3,'Clásica, manjar o crema pastelera'],['Roll de canela',4],['Box de macarons',16],['Porción de torta',15]]},
+ 'Croissants':{items:[['Croissant',10,'Limón, pistacho, manzana o chocolate'],['Croissant mixto',null],['Croissant de pollo',null],['Croissant pollo con palta',null]]},
+ 'Sánguches':{note:'Pan de masa madre',items:[['Baguettino',null,'Ave César, Caprese, Lechón al horno, Pollo charra, Butifarra, Churrasco, Lomo guacamolero y más'],['Miga',null,'Mixto completo, triple vegetariano, triple Bizcotela, triple pollo palta'],['Hamburguesa',null,'Clásica, Hawaiana, Americana, Doble o Royalty']]},
+ 'Salchipapas':{items:[['La de siempre',20],['Especial',29],['Anticuchera',35]]},
+ 'Bebidas y helados':{items:[['Milkshake',16,'Oreo, mango, fresa, ópera, vainilla, chocolate o lúcuma'],['Helado de tres bolas',null],['Banana split',null],['Copa de helado',null],['Café, americano y caramel latte',null,'Consulta precios en la tienda']]}
+};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const cart=JSON.parse(localStorage.getItem('bz_cart')||'{}');let cur=Object.keys(MENU)[0];
+const tabs=$('#tabs'),menu=$('#menu');
+Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{cur=k;$$('.tab').forEach(t=>t.classList.toggle('on',t===b));draw()};tabs.append(b)});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const g=MENU[cur];menu.innerHTML='';g.items.forEach(([n,p,d])=>{const e=document.createElement('div');e.className='item';e.innerHTML=`${g.note?`<span class="tag">${esc(g.note)}</span>`:''}<h3>${esc(n)}</h3><p>${d?esc(d):''}</p><div class="row"><span class="price">${p!=null?'S/ '+p.toFixed(p%1?2:0):'Consultar'}</span><button class="add" aria-label="Agregar ${esc(n)}">+</button></div>`;e.querySelector('.add').onclick=()=>{cart[n]=cart[n]||{n,p,q:0};cart[n].q++;upd();toast(n+' agregado')};menu.append(e)})}
+function toast(t){window.__pz&&window.__pz.say(['¡Anotado!','¡Buena elección!','¡Va directo al pedido!'][Math.floor(Math.random()*3)],1800,true);const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1400)}
+function upd(){const it=Object.values(cart).filter(i=>i.q>0);const n=it.reduce((a,i)=>a+i.q,0),t=it.reduce((a,i)=>a+(i.p||0)*i.q,0);$('#cn').textContent=n;$('#ct').textContent=t.toFixed(t%1?2:0);$('#carttotal').textContent=$('#ct').textContent;$('#cartbar').classList.toggle('show',n>0);$('#cartlist').classList.toggle('show',n>0);
+ $('#cartul').innerHTML=it.map(i=>`<li><span>${i.q} × ${esc(i.n)}</span><span class="qty"><button data-n="${esc(i.n)}" data-d="-1" aria-label="Quitar uno">−</button> <button data-n="${esc(i.n)}" data-d="1" aria-label="Agregar uno">+</button></span></li>`).join('');
+ $$('#cartul button').forEach(b=>b.onclick=()=>{const c=cart[b.dataset.n];c.q=Math.max(0,c.q+ +b.dataset.d);upd()});
+ const lines=it.map(i=>`• ${i.q} × ${i.n}${i.p!=null?' (S/ '+i.p+')':''}`).join('\n');
+ try{localStorage.setItem('bz_cart',JSON.stringify(cart))}catch(e){}
+ $('#cwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola La Bizcotela, quiero pedir:\n'+lines+'\nTotal de referencia: S/ '+$('#ct').textContent+'\n¿Me confirman disponibilidad?')}
+$('#cclear').onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);upd()};
+if(!/norun/.test(location.search)){}
+draw();
+
+
+const DISHES=[['mousse-mango','Mousse de mango','MANGO','#F59E0B','Postres',['Mango entero','Trozos de mango','Brownie','Crema chantilly','Menta','Virutas de chocolate'],9],
+['escalopin-lomo','Escalopín de lomo','ESCALOPÍN','#B91C1C','Sánguches y pizza',['Pan','Carne de res','Champiñones','Queso fundido','Pimiento rojo','Ajo y perejil'],null],
+['lomo-guacamolero','Sánguche lomo guacamolero','GUACAMOLERO','#4D7C0F','Sánguches y pizza',['Palta','Carne','Pan','Tomate','Cebolla','Limón'],null],
+['pizza-pepperoni','Pizza pepperoni','PIZZA','#DC2626','Sánguches y pizza',['Masa madre','Mozzarella','Pepperoni','Salsa de tomate','Tomate y albahaca','Orégano'],46],
+['enrollado-frambuesa','Enrollado de frambuesa y cacao','FRAMBUESA','#E11D48','Panadería',['Frambuesa','Chocolate oscuro','Masa enrollada','Mantequilla','Mermelada roja','Harina'],null],
+['croissants-clasicos','Croissants clásicos','CROISSANTS','#D97706','Panadería',['Harina','Mantequilla','Leche','Levadura','Azúcar','Huevo y sal'],10],
+['hogaza-artesanal','Hogaza artesanal','HOGAZA','#92400E','Panadería',['Masa','Aceitunas negras','Aceitunas verdes','Ajonjolí','Aceite de oliva','Sal gruesa'],null],
+['medias-lunas','Medias lunas con crema','MEDIAS LUNAS','#EAB308','Panadería',['Crema pastelera','Masa enrollada','Mantequilla','Azúcar glas','Huevos y vainilla','Leche y miel'],3],
+['galletones','Galletones gourmet','GALLETONES','#78350F','Postres',['Avellanas','Caramelo','Chocolate y chips','Pasas','Mantequilla y azúcar rubia','Cacao'],null],
+['red-velvet','Torta red velvet','RED VELVET','#991B1B','Postres',['Crema blanca','Leche y crema','Puré rojo','Cacao','Harina','Vainilla'],null],
+['trio-tartaletas','Trío de tartaletas','TARTALETAS','#CA8A04','Postres',['Maracuyá','Rizos de chocolate','Base de tarta','Crema pastelera','Frambuesa y menta','Mantequilla y azúcar'],14],
+['roast-beef','Sándwich de roast beef','ROAST BEEF','#7F1D1D','Sánguches y pizza',['Pan','Roast beef','Queso suizo','Tomate','Lechuga','Mostaza'],null],
+['lemon-pie','Pie de limón merengado','LEMON PIE','#FACC15','Postres',['Limones','Merengue','Huevos','Mantequilla','Azúcar','Crema de limón'],null],
+['torta-chocolate','Torta de chocolate','CHOCOLATE','#3F2318','Postres',['Chocolate oscuro','Cacao','Crema','Azúcar','Huevos','Fresas'],15],
+['charlotte-fresa','Charlotte de fresa','FRESA','#DB2777','Postres',['Fresa','Fresa partida','Menta','Soletilla','Pétalo comestible','Crema'],null],
+['alfajores','Alfajores argentinos','ALFAJORES','#A16207','Postres',['Galleta','Chocolate negro','Chocolate blanco','Manjar','Coco','Alfajor'],5],
+['pan-brioche','Pan brioche','BRIOCHE','#C2410C','Panadería',['Mantequilla','Huevo','Harina','Queso','Orégano','Migas de pan'],null],
+['croissant-pistacho','Croissant de pistacho','PISTACHO','#65A30D','Panadería',['Pistacho','Pistacho molido','Hojaldre','Crema','Mantequilla','Malvaviscos'],10]];
+const SLOTS=[['12%','16%','13vw','1','-2deg'],['78%','13%','12vw','1.5','3deg'],['2%','38%','10.5vw','.8','-5deg'],['82%','58%','13vw','1.25','4deg'],['33%','4%','9vw','.6','8deg'],['62%','74%','11vw','1.7','-6deg']];
+(()=>{const sec=$('#platos'),pin=$('#shpin'),host=$('#shslides'),N=DISHES.length;sec.style.setProperty('--n',N);
+ const lum=h=>{const c=parseInt(h.slice(1),16),r=c>>16,g=c>>8&255,b=c&255;return(.299*r+.587*g+.114*b)/255};
+ const mob=()=>innerWidth<721;
+ DISHES.forEach((d,i)=>{const s=document.createElement('article');s.className='sl after';s.dataset.i=i;s.style.setProperty('--len',d[2].length);
+  s.innerHTML=`<div class="word" aria-hidden="true">${d[2]}</div><div class="plate"><img data-src="assets/plat/${d[0]}.webp" alt="${d[1]}" draggable="false"></div>`+d[5].map((n,k)=>{const o=SLOTS[k];return `<div class="ing" style="--l:${o[0]};--t:${o[1]};--w:calc(${o[2]} * var(--mw,1));--dl:${k*.07}s;--fd:${4.2+k*.5}s;--fa:${-k}s" data-d="${o[3]}" data-r="${o[4]}"><img data-src="assets/plat/${d[0]}-${k}.webp" alt="${n}" draggable="false"></div>`}).join('')+
+  `<div class="info"><span class="chip">${d[4]}</span><h2>${d[1]}</h2><p>${d[5].join(' · ')}</p><div class="row"><span class="pr">${d[6]!=null?'S/ '+d[6]:'Consultar'}</span><button class="btn add-d" type="button">Agregar al pedido</button></div></div>`;
+  s.querySelector('.add-d').onclick=()=>{cart[d[1]]=cart[d[1]]||{n:d[1],p:d[6],q:0};cart[d[1]].q++;upd();toast(d[1]+' agregado')};host.append(s)});
+ const sl=$$('.sl',host),dots=$('#shd');
+ DISHES.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',d[1]);b.onclick=()=>go(i);dots.append(b)});
+ let cur=-1,mx=0,my=0;
+ const load=i=>{[i-1,i,i+1].forEach(k=>{if(k<0||k>=N)return;$$('img[data-src]',sl[k]).forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})})};
+ function setIdx(i){if(i===cur)return;cur=i;load(i);load(i+2);sl.forEach((s,k)=>{s.classList.toggle('act',k===i);s.classList.toggle('before',k<i);s.classList.toggle('after',k>i)});
+  const d=DISHES[i];pin.style.setProperty('--bg',d[3]);pin.classList.toggle('dk',lum(d[3])>.62);$('#shc').textContent=String(i+1).padStart(2,'0')+' / '+N;[...dots.children].forEach((b,k)=>b.classList.toggle('on',k===i))}
+ const span=()=>sec.offsetHeight-innerHeight;
+ function onScroll(){const p=clamp((scrollY-sec.offsetTop)/Math.max(1,span()));setIdx(Math.min(N-1,Math.floor(p*N)))}
+ function go(i){i=clamp(i,0,N-1);scrollTo({top:sec.offsetTop+(i+.5)/N*span(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ $('#shp').onclick=()=>go(cur-1);$('#shn').onclick=()=>go(cur+1);
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{document.documentElement.style.setProperty('--mw',mob()?1.7:1);onScroll()});document.documentElement.style.setProperty('--mw',mob()?1.7:1);
+ addEventListener('keydown',e=>{const r=sec.getBoundingClientRect();if(r.top>0||r.bottom<innerHeight)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+ let sx=null;pin.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX});addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1))});
+ if(!matchMedia('(pointer:coarse)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)pin.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const s=sl[cur];if(!s)return;$$('.ing',s).forEach(el=>{const d=+el.dataset.d,r=parseFloat(el.dataset.r);el.style.setProperty('--ix',(-mx*34*d)+'px');el.style.setProperty('--iy',(-my*26*d)+'px');el.style.setProperty('--ir',(r+mx*10*d)+'deg')});const p=$('.plate',s);p.style.setProperty('--px',(mx*14)+'px');p.style.setProperty('--py',(my*10)+'px')});
+ onScroll();setIdx(Math.max(cur,0));})();
+upd();
+new IntersectionObserver(([e])=>$('.sdots').classList.toggle('off',!e.isIntersecting),{threshold:0}).observe($('#recorrido'));
+
+(() => { const el = $('#pz'), body = $('.body', el), bub = $('.bub', el), reduce = matchMedia('(prefers-reduced-motion:reduce)').matches; let y = 0, ty = 0, st, wt, lastSY = scrollY, lastSay = 0;
+ function say(t, ms = 3400, force) { const now = performance.now(); if (!force && now - lastSay < 5000) return; lastSay = now; bub.textContent = t; el.classList.add('talk'); clearTimeout(st); st = setTimeout(() => el.classList.remove('talk'), ms); }
+ function hop() { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
+ window.__pz = { say: (t, ms, f) => { say(t, ms, f); hop(); } };
+ const lines = ['¡Hola! Soy Bizco.', 'Hoy huele a pan recién horneado.', '¿Café o postre?', 'Pide por WhatsApp, es fácil.', '¿Ya viste la vitrina?', 'La B. es mi inicial.'];
+ body.addEventListener('click', () => { hop(); say(lines[Math.floor(Math.random() * lines.length)], 2800, true); });
+ body.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); body.click(); } });
+ const story = $('#recorrido'), plat = $('#platos');
+ function loop() { const H = innerHeight, size = el.offsetHeight || 130, max = H - size - 18, p = scrollY / Math.max(1, document.documentElement.scrollHeight - H);
+  ty = Math.min(max, Math.max(84, 90 + (max - 90) * (.5 - .5 * Math.cos(p * Math.PI * 2 * 1.5)) * .9)); y += (ty - y) * (reduce ? 1 : .07); el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+  const dy = Math.abs(scrollY - lastSY); lastSY = scrollY; if (dy > 1.5) { el.classList.add('walk'); clearTimeout(wt); wt = setTimeout(() => el.classList.remove('walk'), 220); }
+  const sb = story.getBoundingClientRect().bottom, pr = plat.getBoundingClientRect(), inPlat = pr.top < H * .6 && pr.bottom > H * .4;
+  el.classList.toggle('on', sb < H * .9 && !inPlat); requestAnimationFrame(loop); }
+ requestAnimationFrame(loop);
+ const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && scrollY > innerHeight * .4) say(e.target.dataset.say); }), { threshold: .4 }); $$('[data-say]').forEach(s => so.observe(s)); })();
+const REEL=window.__REEL;let vi=0,vt=null;
+const reel=$('#reel');
+$('#rprev').onclick=()=>reel.scrollBy({left:-reel.clientWidth*.7,behavior:'smooth'});$('#rnext').onclick=()=>reel.scrollBy({left:reel.clientWidth*.7,behavior:'smooth'});
+{let down=false,sx=0,sl=0,moved=0;reel.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=reel.scrollLeft;moved=0});addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));if(moved>5)reel.classList.add('drag');reel.scrollLeft=sl-d});addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>reel.classList.remove('drag'),0);reel._moved=moved});}
+$$('.st').forEach((b,i)=>b.onclick=()=>{if(reel._moved>5){reel._moved=0;return}openV(i)});
+function openV(i){vi=i;$('#viewer').classList.add('on');document.body.style.overflow='hidden';const bar=$('#vbar');bar.innerHTML=REEL.map(()=>'<i><b></b></i>').join('');showV()}
+function showV(){const r=REEL[vi];const im=$('#vimg');im.style.animation='none';im.offsetWidth;im.style.animation='';im.src='assets/hist/'+r[0]+'.jpg';im.alt=r[1];$('#vcap').innerHTML='<small>'+r[2]+'</small>'+r[1];$$('#vbar i').forEach((e,k)=>{e.className=k<vi?'done':k===vi?'cur':''});clearTimeout(vt);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)vt=setTimeout(()=>stepV(1),5000)}
+function stepV(d){vi+=d;if(vi<0)vi=0;if(vi>=REEL.length){closeV();return}showV()}
+function closeV(){clearTimeout(vt);$('#viewer').classList.remove('on');document.body.style.overflow=''}
+$('#vl').onclick=()=>stepV(-1);$('#vr').onclick=()=>stepV(1);$('#vx').onclick=closeV;$('#viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeV()});
+addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('on'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight')stepV(1);if(e.key==='ArrowLeft')stepV(-1)});
+let tx=0;$('#vbox').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('#vbox').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)stepV(d<0?1:-1)});
+
+(() => { const N = 9, D = Array.from({length: N}, (_, i) => ({r: 'Equipo', h: 'Integrante ' + (i + 1), p: 'Parte del equipo de La Bizcotela. Nombre y cargo se confirman con el local.'})), st = document.getElementById('stage3'), ms = [...st.children], who = document.getElementById('who'), dots = document.getElementById('dots'); let cur = 0, px = 0, px0 = null, vis = false;
+const red = matchMedia('(prefers-reduced-motion:reduce)').matches;
+D.forEach(() => dots.appendChild(document.createElement('i')));
+function lay() { const W = st.clientWidth, sp = Math.min(W * .26, 300); ms.forEach((m, i) => { const d = i - cur, a = Math.abs(d), x = d * sp + (d ? Math.sign(d) * 60 : 0); m.style.transform = `translate3d(${x}px,0,${-a * 160}px) rotateY(${-d * 24}deg) scale(${d ? .86 : 1.04})`; m.style.opacity = a > 2 ? 0 : a ? .6 : 1; m.style.filter = a ? 'brightness(.6) saturate(.85)' : 'none'; m.style.zIndex = 10 - a; m.classList.toggle('act', !d); });
+ const o = D[cur]; who.querySelector('.role').textContent = o.r; who.querySelector('h3').textContent = o.h; who.querySelector('p').textContent = o.p; [...dots.children].forEach((x, i) => x.classList.toggle('on', i === cur)); }
+const go = n => { cur = (n + D.length) % D.length; lay(); };
+document.getElementById('pv').onclick = () => go(cur - 1); document.getElementById('nx').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => { if (!vis) return; if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+st.addEventListener('pointerdown', e => { px0 = e.clientX; px = 0; st.classList.add('drag'); });
+addEventListener('pointermove', e => { if (px0 !== null) px = e.clientX - px0; });
+addEventListener('pointerup', e => { if (px0 === null) return; const dx = e.clientX - px0; px0 = null; st.classList.remove('drag'); if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+ms.forEach((m, i) => { m.style.pointerEvents = 'auto'; m.addEventListener('click', () => { if (Math.abs(px) < 6 && i !== cur) go(i); }); });
+new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !st.dataset.s) { st.dataset.s = 1; if (!red) { ms.forEach(m => m.style.transition = 'none'); cur = 0; lay(); st.offsetWidth; ms.forEach(m => { m.style.opacity = 0; m.style.transform = 'translate3d(0,60px,-400px) scale(.7)'; }); st.offsetWidth; ms.forEach(m => m.style.transition = ''); } lay(); } }, { threshold: .3 }).observe(st);
+if (!matchMedia('(pointer:coarse)').matches && !red) st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, i = ms[cur].querySelector('img'); i.style.transform = `rotateY(${x * 14}deg)`; i.style.animation = 'none'; });
+st.addEventListener('pointerleave', () => { const i = ms[cur].querySelector('img'); i.style.transform = ''; i.style.animation = ''; });
+addEventListener('resize', lay); lay(); })();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+// A small, safe base for a 3D page. Works with any recent three.js.
+//
+//   import * as THREE from 'three';
+//   import { createStage } from './stage.js';
+//   const stage = await createStage(THREE, {
+//     canvas: document.querySelector('canvas'),
+//     setup({ scene, camera, renderer }) { ... },      // may be async; add lights, objects
+//     frame({ dt, time, pointer, reduced }) { ... },   // pose everything; called before each draw
+//     resize({ width, height, portrait }) { ... },     // optional; frame the object. Also runs when
+//                                                      // sharpness drops, so rebuild textures only if the size changed
+//   });
+//   if (!stage) the page has no 3D: <html class="no-3d"> is set, show your still picture.
+//
+// frame() runs once before createStage returns, so use its arguments there, not `stage`.
+// A scene measured in pixels (like Hot Sauce) needs its own near, far and toneMapping (THREE.NoToneMapping).
+// If the graphics context is lost later, "is-3d" is replaced by "no-3d". Hide and show the
+// canvas with these two classes only, never with inline styles, and that case works by itself.
+// In a single-file page, paste this file into the module script and drop the word `export`.
+//
+// <html> gets the class "is-3d" after the first frame is drawn: fade the canvas in on it.
+// Call stage.redraw() after a change when motion is reduced (for example on scroll).
+
+async function createStage(THREE, { canvas, setup, frame, resize, maxRatio = 2, minRatio = 0.75, renderer: options = {}, fov = 28, near = 0.1, far = 200, toneMapping = THREE.ACESFilmicToneMapping }) {
+  const root = document.documentElement;
+  const fail = (why) => { console.warn('3D is off:', why); root.classList.remove('is-3d'); root.classList.add('no-3d'); return null; };
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', ...options });
+  } catch (error) { return fail(error.message); }
+
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = toneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(fov, 1, near, far);
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };           // -1..1, eased
+  let ratio = Math.min(devicePixelRatio || 1, maxRatio);
+  let width = 0, height = 0, visible = true, lost = false, raf = 0, last = 0, time = 0, dirty = true;
+
+  function fit() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    width = w; height = h;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    resize?.({ width, height, portrait: w < h * 0.95, scene, camera, renderer });
+    dirty = true;
+  }
+
+  // Lower the sharpness when frames stay slow. It never goes back up, so it cannot flicker.
+  let slow = 0, seen = 0;
+  function watch(ms) {
+    if (++seen < 40 || ms > 250) return;                  // ignore start-up and pauses
+    slow = ms > 22 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 30 && ratio > minRatio) { ratio = Math.max(minRatio, ratio * 0.8); slow = 0; seen = 0; fit(); draw(0); }   // draw again: resizing clears the canvas
+  }
+
+  function draw(dt) {
+    const k = 1 - Math.exp(-dt * 6);
+    pointer.x += (pointer.tx - pointer.x) * k;
+    pointer.y += (pointer.ty - pointer.y) * k;
+    frame?.({ dt, time, pointer, reduced: media.matches, scene, camera, renderer, width, height });
+    renderer.render(scene, camera);
+  }
+
+  function loop(now) {
+    raf = 0;
+    if (!visible || document.hidden || lost) return;
+    const ms = last ? now - last : 16;
+    last = now;
+    if (media.matches) {                                  // reduced motion: draw only when something changed
+      if (dirty) { dirty = false; pointer.tx = pointer.ty = 0; draw(1); }
+    } else {
+      const dt = Math.min(ms / 1000, 0.05);
+      time += dt;
+      draw(dt);
+      watch(ms);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  const wake = () => { if (!raf) { last = 0; seen = 0; raf = requestAnimationFrame(loop); } };
+
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; fail('the graphics context was lost'); });
+  try { await setup?.({ scene, camera, renderer }); }
+  catch (error) { renderer.dispose(); return fail(error?.message ?? error); }
+  if (lost) return null;
+  fit();
+  try { await renderer.compileAsync?.(scene, camera); } catch { /* it compiles on the first draw instead */ }
+  if (lost) return null;
+  draw(1);
+  root.classList.add('is-3d');
+
+  const sizes = new ResizeObserver(() => { fit(); if (width && !lost) draw(0); });
+  sizes.observe(canvas);
+  const views = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }, { rootMargin: '100px' });
+  views.observe(canvas);
+  const move = (e) => { if (e.pointerType === 'touch') return; pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = (e.clientY / innerHeight) * 2 - 1; };
+  const leave = () => { pointer.tx = pointer.ty = 0; };
+  const redraw = () => { dirty = true; };
+  addEventListener('pointermove', move, { passive: true });
+  document.addEventListener('pointerleave', leave);
+  document.addEventListener('visibilitychange', wake);
+  media.addEventListener('change', redraw);
+  wake();
+
+  return {
+    scene, camera, renderer, pointer, redraw,
+    get lost() { return lost; },
+    get ratio() { return ratio; },
+    get width() { return width; },
+    get height() { return height; },
+    stop() {
+      cancelAnimationFrame(raf); lost = true;
+      sizes.disconnect(); views.disconnect();
+      removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
+      document.removeEventListener('visibilitychange', wake);
+      media.removeEventListener('change', redraw);
+      renderer.dispose();
+    },
+  };
+}
+
+// Progress 0..1 of a tall section with a sticky stage inside it, smoothed over time.
+//   const story = scrollProgress(document.querySelector('.story'));
+//   in frame(): const p = story.update(dt, reduced);
+function scrollProgress(section, speed = 7) {
+  let value = null;
+  return {
+    update(dt, reduced = false) {
+      const box = section.getBoundingClientRect();
+      const target = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
+      value = value === null || reduced ? target : value + (target - value) * (1 - Math.exp(-dt * speed));
+      return value;
+    },
+  };
+}
+
+// keys(p, [[0, 0], [0.4, 2], [0.6, 2], [1, -1]]) → value at p. It stops at every key: good for
+// moves with a rest between them. For one flowing move through many keys, use curve() below.
+function keys(p, list) {
+  if (p <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) {
+    const [b, y] = list[i];
+    if (p <= b) {
+      const [a, x] = list[i - 1];
+      const t = b === a ? 1 : (p - a) / (b - a);
+      return x + (y - x) * t * t * (3 - 2 * t);
+    }
+  }
+  return list[list.length - 1][1];
+}
+
+// const x = curve([[0, 0], [0.3, 1], [0.6, 4], [1, 5]]); x(p) → one smooth line through all keys:
+// no stop at a key and never past a key's value. Two equal keys in a row make a rest.
+function curve(list) {
+  const n = list.length, x = list.map((k) => k[0]), y = list.map((k) => k[1]), d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d[i] = (y[i + 1] - y[i]) / (x[i + 1] - x[i]);
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) continue;
+    const a = x[i] - x[i - 1], b = x[i + 1] - x[i];
+    m[i] = (3 * (a + b)) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]);
+  }
+  return (p) => {
+    if (p <= x[0]) return y[0];
+    if (p >= x[n - 1]) return y[n - 1];
+    let i = 0;
+    while (p > x[i + 1]) i++;
+    const h = x[i + 1] - x[i], t = (p - x[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * y[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
+
+// Where a 3D point is on the canvas, in CSS pixels: for HTML labels and leader lines.
+//   const { x, y, front } = screenPoint(stage, part.localToWorld(vector.set(0, 1, 0)));
+function screenPoint({ camera, width, height }, point) {
+  const v = point.clone().project(camera);
+  return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, front: v.z < 1 };
+}
+
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+// ═════ La Bizcotela · modelos y texturas procedurales ═════
+const SAGE = 0x6D7961, CREAM = 0xF4EAD6, BURG = 0x7A2C24, HONEY = 0xC98B3E, MINT = 0x97C28C;
+const std = (c, r = .5, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
+const lathe = (pts, mat, seg = 48) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg), mat);
+const RB = (w, h, d, r, mat, seg = 3) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - .0005, h / 2 - .0005, d / 2 - .0005)), mat);
+const cyl = (rt, rb, h, mat, seg = 20) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+const rnd = (() => { let s = 20261230; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const at = (o, x, y, z, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; };
+function glassMat(op = .2, tint = 0xffffff) { return new THREE.MeshPhysicalMaterial({ color: tint, transparent: true, opacity: op, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.6, side: THREE.DoubleSide, depthWrite: false }); }
+function canvasTex(w, h, draw, rep, aniso = 8) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } return t; }
+const interp = (pts, y) => { for (let i = 1; i < pts.length; i++) { const [r0, y0] = pts[i - 1], [r1, y1] = pts[i]; if ((y >= y0 && y <= y1) || (y <= y0 && y >= y1)) { const t = (y - y0) / ((y1 - y0) || 1); return r0 + (r1 - r0) * t; } } return pts[pts.length - 1][0]; };
+const brass = () => std(0xC9A24B, .3, .9), steel = () => std(0xc4c9d0, .25, .9), blackM = () => std(0x17130f, .45, .6);
+function mergeMat(parts, mat) { // parts: [{g:Geometry, m:Matrix4}]
+  const gs = parts.map(({ g, m }) => { const c = g.clone(); c.applyMatrix4(m); if (c.index) c.toNonIndexed(); return c.index ? c.toNonIndexed() : c; });
+  return new THREE.Mesh(mergeGeometries(gs, false), mat);
+}
+const MX = (x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(s, s, s));
+
+// ── texturas ────────────────────────────────────────────────────────────
+function woodTex(base = '#d9a35c', rep, seed = 1) {
+  return canvasTex(512, 256, (c, w, h) => {
+    c.fillStyle = base; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 150; i++) { const y = rnd() * h, a = .05 + rnd() * .14; c.strokeStyle = `rgba(${70 + rnd() * 40},${35 + rnd() * 20},10,${a})`; c.lineWidth = .6 + rnd() * 2.2; c.beginPath(); c.moveTo(0, y); for (let x = 0; x <= w; x += 32) c.lineTo(x, y + Math.sin(x * .02 + i) * 3 + Math.sin(x * .007 + i * 3) * 6); c.stroke(); }
+    for (let k = 0; k < 3; k++) { const x = rnd() * w, y = rnd() * h; const g = c.createRadialGradient(x, y, 1, x, y, 26); g.addColorStop(0, 'rgba(60,28,8,.45)'); g.addColorStop(1, 'rgba(60,28,8,0)'); c.fillStyle = g; c.fillRect(x - 30, y - 30, 60, 60); }
+  }, rep);
+}
+function tileTex(rep) {
+  return canvasTex(1024, 1024, (c, W, H) => {
+    const T = 512, P = [['#D9742B', '#1F6F78', '#F3E6C8'], ['#15130f', '#F1ECE0', '#8d2b22'], ['#2d5fa5', '#F1ECE0', '#e0a52e'], ['#3f7d4f', '#c75c2a', '#F1ECE0']];
+    for (let i = 0; i < 4; i++) {
+      const x0 = (i % 2) * T, y0 = (i >> 1) * T, [A, B, D] = P[i]; c.save(); c.beginPath(); c.rect(x0, y0, T, T); c.clip(); c.translate(x0, y0);
+      c.fillStyle = D; c.fillRect(0, 0, T, T);
+      if (i === 0) { c.fillStyle = A; [[0, 0], [T, 0], [0, T], [T, T]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, T / 2, 0, 7); c.fill(); }); c.fillStyle = B; c.beginPath(); c.moveTo(T / 2, T * .18); c.lineTo(T * .82, T / 2); c.lineTo(T / 2, T * .82); c.lineTo(T * .18, T / 2); c.fill(); c.fillStyle = D; c.beginPath(); c.arc(T / 2, T / 2, 46, 0, 7); c.fill(); }
+      if (i === 1) { const s = 64; for (let a = -8; a < 16; a++)for (let b = -8; b < 16; b++) { if ((a + b) & 1) { c.fillStyle = A; c.save(); c.translate(T / 2 + (a - b) * s / 1.41 * .5 * 1, T / 2 + (a + b - 8) * s / 1.41 * .5); c.rotate(Math.PI / 4); c.fillRect(-s / 2.8, -s / 2.8, s / 1.4, s / 1.4); c.restore(); } } c.fillStyle = B; c.beginPath(); c.arc(T / 2, T / 2, 70, 0, 7); c.fill(); c.fillStyle = C2(A); c.beginPath(); c.arc(T / 2, T / 2, 40, 0, 7); c.fill(); }
+      if (i === 2) { c.translate(T / 2, T / 2); for (let k = 0; k < 8; k++) { c.rotate(Math.PI / 4); c.fillStyle = k % 2 ? A : B; c.beginPath(); c.ellipse(0, -T * .27, 46, T * .2, 0, 0, 7); c.fill(); } c.fillStyle = '#c4452c'; c.beginPath(); c.arc(0, 0, 46, 0, 7); c.fill(); c.fillStyle = D; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); }
+      if (i === 3) { for (let k = 0; k < 6; k++) { const m = k * 38; c.fillStyle = k % 2 ? D : (k % 4 ? A : B); c.fillRect(m, m, T - 2 * m, T - 2 * m); } c.fillStyle = '#e0a52e'; [[0, 0], [T, 0], [0, T], [T, T]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 90, 0, 7); c.fill(); }); }
+      c.restore(); c.strokeStyle = 'rgba(30,20,10,.28)'; c.lineWidth = 3; c.strokeRect(x0 + 1.5, y0 + 1.5, T - 3, T - 3);
+    }
+  }, rep);
+}
+function C2(col) { return col; }
+function awningTex() { return canvasTex(512, 64, (c, w, h) => { const n = 16, sw = w / n; for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? '#f1efe9' : '#6c6f72'; c.fillRect(i * sw, 0, sw, h); } const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.18)'); c.fillStyle = g; c.fillRect(0, 0, w, h); }); }
+function wickerTex() { return canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#d4ab6c'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 12) { c.strokeStyle = `rgba(110,70,25,${.4 + rnd() * .3})`; c.lineWidth = 3; c.beginPath(); for (let x = 0; x <= w; x += 8) c.lineTo(x, y + Math.sin(x * .25) * 3); c.stroke(); c.strokeStyle = 'rgba(255,230,170,.35)'; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= w; x += 8) c.lineTo(x, y + 6 + Math.sin(x * .25 + 3) * 3); c.stroke(); } for (let x = 0; x < w; x += 14) { c.strokeStyle = 'rgba(90,55,20,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } }, [4, 1]); }
+function leafWallTex() { return canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#2f6a2e'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = rnd() * w, y = rnd() * h, s = 10 + rnd() * 22, g = 70 + rnd() * 90; c.fillStyle = `rgb(${30 + rnd() * 40},${g + 40},${35 + rnd() * 30})`; c.save(); c.translate(x, y); c.rotate(rnd() * 6.28); c.beginPath(); c.ellipse(0, 0, s, s * .55, 0, 0, 7); c.fill(); c.restore(); } for (let i = 0; i < 200; i++) { c.fillStyle = `rgba(10,40,12,${.25 + rnd() * .3})`; c.beginPath(); c.arc(rnd() * w, rnd() * h, 6 + rnd() * 10, 0, 7); c.fill(); } }, [2, 1]); }
+function concreteTex() { return canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#9b9a95'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(${rnd() < .5 ? 255 : 0},${rnd() < .5 ? 255 : 0},${rnd() < .5 ? 255 : 0},${.03 + rnd() * .05})`; c.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 3, 2 + rnd() * 3); } }, [6, 1]); }
+function neonTex(text = 'But first,\ncoffee') { return canvasTex(512, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = '400 104px Yellowtail, cursive'; c.textAlign = 'center'; c.textBaseline = 'middle'; const ls = text.split('\n'); const draw = f => ls.forEach((t, i) => f(t, w / 2, h / 2 + (i - (ls.length - 1) / 2) * 108)); for (const [b, col, lw] of [[40, '#ff3ea5', 12], [18, '#ff6fc0', 8], [4, '#ffe0f2', 3]]) { c.shadowColor = '#ff2d9b'; c.shadowBlur = b; c.strokeStyle = col; c.lineWidth = lw; draw((t, x, y) => c.strokeText(t, x, y)); } c.shadowBlur = 0; c.fillStyle = '#ffe9f6'; draw((t, x, y) => c.fillText(t, x, y)); }); }
+function chalkTex() { return canvasTex(512, 640, (c, w, h) => { c.fillStyle = '#243a2c'; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(255,255,255,${.015 + rnd() * .03})`; c.fillRect(rnd() * w, rnd() * h, 30 + rnd() * 80, 3); } c.strokeStyle = '#6e4a2a'; c.lineWidth = 22; c.strokeRect(11, 11, w - 22, h - 22); c.fillStyle = '#f4ecd8'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 120px Georgia'; c.fillText('B.', w / 2, 110); c.font = '400 64px Caveat, "Segoe Script", cursive'; ['TORTAS', 'POSTRES', 'PAN', 'CAFÉ', 'CALIENTITO'].forEach((t, i) => { c.fillText(t, w / 2, 230 + i * 74); if (i < 3) { c.fillRect(w / 2 - 20, 262 + i * 74, 40, 3); } }); }); }
+let LOGOIMG = null; const setLogoImg = i => LOGOIMG = i;
+function vinylTex() { return canvasTex(1024, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#f6efe0'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 150px Georgia, serif'; c.fillText('la', 40, 110); c.font = '700 190px Georgia, serif'; c.fillText('Bizcotela', 150, 150); c.font = '600 38px Inter, sans-serif'; c.textAlign = 'right'; c.fillText('C A F É  ·  P A S T E L E R Í A', w - 40, 215); }); }
+function bMarkTex(col = '#f6efe0') { return canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); if (LOGOIMG) { const t = document.createElement('canvas'); t.width = t.height = 256; const x = t.getContext('2d'); x.drawImage(LOGOIMG, 0, 0, 256, 256); c.drawImage(t, 0, 0); } }); }
+function diamondTex() { return canvasTex(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#7a2c24'; c.beginPath(); c.moveTo(w / 2, 10); c.lineTo(w - 10, h / 2); c.lineTo(w / 2, h - 10); c.lineTo(10, h / 2); c.fill(); c.fillStyle = '#f4ead6'; c.textAlign = 'center'; c.font = '700 250px Georgia, serif'; c.fillText('B', w / 2 - 10, h / 2 + 90); c.font = '700 70px Georgia'; c.fillText('.', w / 2 + 120, h / 2 + 90); c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 4); c.font = '600 30px Inter, sans-serif'; c.fillText('C A F É · P A S T E L E R Í A', 0, -112); c.restore(); }); }
+function logoDisc() { return canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#6D7961'; c.fillRect(0, 0, w, h); if (LOGOIMG) c.drawImage(LOGOIMG, 0, 0, w, h); }); }
+function labelBand(rTop, rBot, h, y, rot = 0) { // banda con el logo real alrededor de la taza
+  const tex = logoDisc(); tex.wrapS = THREE.ClampToEdgeWrapping; const m = new THREE.MeshStandardMaterial({ map: tex, roughness: .5, side: THREE.FrontSide });
+  const g = new THREE.CylinderGeometry(rTop, rBot, h, 48, 1, true, rot - 1.05, 2.1); const s = new THREE.Mesh(g, m); s.position.y = y; return s;
+}
+
+// ── comida ──────────────────────────────────────────────────────────────
+function mCroissant() {
+  const N = 56, R = .5, pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10, th = (u - .5) * Math.PI * 1.1; pts.push(new THREE.Vector3(Math.sin(th) * R, 0, Math.cos(th) * R - R)); }
+  const path = new THREE.CatmullRomCurve3(pts); const geo = new THREE.TubeGeometry(path, N, 1, 20, false); const p = geo.attributes.position, cols = new Float32Array(p.count * 3);
+  for (let i = 0; i <= N; i++) { const u = i / N, c = path.getPointAt(u), rad = (.035 + .21 * Math.pow(Math.sin(Math.PI * u), .85)) * (1 + .11 * Math.abs(Math.sin(u * Math.PI * 6.5 + .4)));
+    for (let j = 0; j <= 20; j++) { const k = i * 21 + j; const dx = p.getX(k) - c.x, dy = p.getY(k) - c.y, dz = p.getZ(k) - c.z; p.setXYZ(k, c.x + dx * rad, c.y + dy * rad * .9, c.z + dz * rad); const ang = j / 20 * 6.283, light = .72 + .28 * Math.max(0, Math.sin(ang + 1.57)); const band = .88 + .12 * Math.sin(u * Math.PI * 6.5 + .4); cols[k * 3] = light * band * 1; cols[k * 3 + 1] = light * band * .78; cols[k * 3 + 2] = light * band * .5; } }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, color: 0xE0A04A, roughness: .45, clearcoat: .45, clearcoatRoughness: .45 }));
+  const g = new THREE.Group(); g.add(m); m.position.y = .2; m.rotation.y = 0; g.scale.setScalar(1.15); return g;
+}
+function mCheesecake(kind = 'maracuya') {
+  const g = new THREE.Group(), a = .72, r = 1.0; const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(Math.cos(-a / 2) * r, Math.sin(-a / 2) * r); sh.absarc(0, 0, r, -a / 2, a / 2, false); sh.lineTo(0, 0);
+  const lay = (h, y, mat, bev = .015) => { const e = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 2, curveSegments: 18 }), mat); e.rotation.x = -Math.PI / 2; e.position.y = y; g.add(e); return e; };
+  lay(.1, 0, std(0x3d2416, .8)); lay(.34, .1, std(kind === 'maracuya' ? 0xF2D690 : 0xF3E4B6, .55)); if (kind === 'maracuya') lay(.04, .44, new THREE.MeshPhysicalMaterial({ color: 0xF4A81C, roughness: .15, clearcoat: 1, emissive: 0x6a3a00, emissiveIntensity: .25 }), .006);
+  const cm = std(0xFFF9EC, .5); for (let i = 0; i < 6; i++) { const t = (i / 5 - .5) * (a * .78), x = Math.cos(t) * .86, z = -Math.sin(t) * .86; const rose = new THREE.Group(); for (let k = 0; k < 3; k++) { const s = new THREE.Mesh(new THREE.TorusGeometry(.1 - k * .028, .045 - k * .008, 8, 20), cm); s.rotation.x = Math.PI / 2; s.position.y = .5 + k * .05; rose.add(s); } const tip = new THREE.Mesh(new THREE.ConeGeometry(.04, .1, 10), cm); tip.position.y = .68; rose.add(tip); rose.position.set(x, 0, z); g.add(rose); }
+  g.scale.setScalar(.9); return g;
+}
+function mFigTart() {
+  const g = new THREE.Group(); const shell = lathe([[0, 0], [.92, 0], [1, .06], [1.02, .3], [.98, .34], [.9, .3], [.88, .1], [0, .1]], std(0xD6A35B, .6), 48);
+  { const p = shell.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z); if (r > .85) { const a = Math.atan2(z, x), k = 1 + Math.sin(a * 24) * .025; p.setX(i, x * k); p.setZ(i, z * k); } } shell.geometry.computeVertexNormals(); } g.add(shell);
+  const fill = cyl(.9, .9, .06, std(0xF3E2B3, .5), 40); fill.position.y = .27; g.add(fill);
+  for (let i = 0; i < 6; i++) { const a = i * 1.047, f = new THREE.Group(); const out = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), std(0x4a2850, .35)); out.scale.set(1, .55, .85); const inn = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 10), std(0xE8707A, .4)); inn.scale.set(.98, .25, .72); inn.position.y = .07; const seeds = new THREE.Mesh(new THREE.CircleGeometry(.1, 14), std(0xf6c5a8, .5)); seeds.rotation.x = -Math.PI / 2; seeds.position.y = .095; seeds.scale.set(.9, .55, 1); f.add(out, inn, seeds); f.position.set(Math.cos(a) * .5, .38, Math.sin(a) * .5); f.rotation.y = -a; g.add(f); }
+  const f = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), std(0x4a2850, .35)); f.scale.set(1, .55, .85); f.position.set(0, .4, 0); g.add(f);
+  g.scale.setScalar(.8); return g;
+}
+function mCake() {
+  const g = new THREE.Group(), sp = std(0xE9C985, .6), cr = std(0xFFF7E6, .5);
+  for (let i = 0; i < 3; i++) { g.add(at(cyl(.95, .95, .26, sp, 44), 0, .13 + i * .38, 0)); g.add(at(cyl(.97, .97, .12, cr, 44), 0, .32 + i * .38, 0)); }
+  g.add(at(cyl(.97, .97, .08, cr, 44), 0, 1.03, 0));
+  for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, t = new THREE.Mesh(new THREE.SphereGeometry(.09, 10, 8), cr); t.position.set(Math.cos(a) * .86, 1.08, Math.sin(a) * .86); g.add(t); }
+  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + .3, w = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), std(i % 2 ? 0xC7392E : 0x8a2b1f, .25)); w.scale.y = 1.2; w.position.set(Math.cos(a) * .5, 1.16, Math.sin(a) * .5); g.add(w); }
+  const n = []; for (let i = 0; i < 18; i++) { const w = new THREE.Mesh(new THREE.SphereGeometry(.055, 8, 6), std(0x9a6a33, .7)); const a = rnd() * 6.283, r = rnd() * .3; w.position.set(Math.cos(a) * r, 1.14, Math.sin(a) * r); g.add(w); }
+  g.scale.setScalar(.75); return g;
+}
+function mMacarons() {
+  const g = new THREE.Group(), cols = [0xF3A6B8, 0xF6E08D, 0xA7D6C0, 0xC5A7E0, 0xE9B07B];
+  const mac = (c, y = 0) => { const m = new THREE.Group(), sh = std(c, .55); const half = lathe([[0, 0], [.34, 0], [.4, .03], [.41, .08], [.37, .14], [.2, .18], [0, .19]], sh, 36); const top = half.clone(); top.scale.y = 1; top.rotation.x = Math.PI; top.position.y = .42; const fill = cyl(.36, .36, .1, std(0xFFF4DD, .6), 32); fill.position.y = .21; fill.scale.set(1, 1, 1); half.position.y = .02; m.add(half, top, fill); return m; };
+  [[-.5, 0, 0], [.5, 0, .1], [0, 0, -.62], [0, 0, .62]].forEach(([x, y, z], i) => { const m = mac(cols[i % 5]); m.position.set(x, y, z); m.rotation.set(.1 * (i - 1), i, 0); g.add(m); });
+  const st = mac(cols[4]); st.position.set(0, .45, 0); st.rotation.z = .12; g.add(st); g.scale.setScalar(.85); return g;
+}
+function mEclair() {
+  const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CapsuleGeometry(.2, 1.1, 8, 20), std(0xE7B568, .55)); b.rotation.z = Math.PI / 2; b.scale.set(1, 1, .95); g.add(b);
+  const ic = new THREE.Mesh(new THREE.CapsuleGeometry(.21, 1.08, 8, 20, 1), new THREE.MeshPhysicalMaterial({ color: 0x3a1f12, roughness: .2, clearcoat: 1 })); ic.rotation.z = Math.PI / 2; ic.scale.set(.5, 1.05, 1.02); ic.position.y = .1; g.add(ic); g.scale.setScalar(.8); return g;
+}
+function pizzaTopTex(kind = 0) {
+  return canvasTex(512, 512, (c, w, h) => {
+    const cx = w / 2, cy = h / 2; c.fillStyle = '#c7452a'; c.beginPath(); c.arc(cx, cy, 250, 0, 7); c.fill();
+    const g = c.createRadialGradient(cx, cy, 20, cx, cy, 240); g.addColorStop(0, '#f6dc8e'); g.addColorStop(.8, '#efc66b'); g.addColorStop(1, '#e0a24a'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 232, 0, 7); c.fill();
+    for (let i = 0; i < 70; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 225; c.fillStyle = `rgba(${200 + rnd() * 55},${150 + rnd() * 60},${60 + rnd() * 40},.55)`; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 8 + rnd() * 22, 0, 7); c.fill(); }
+    const pepp = ['#b2281f', '#a02218'], gr = ['#4c8a3a', '#2f6a2c'], ol = ['#222', '#3a2b2b'];
+    for (let i = 0; i < 16; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 195; c.fillStyle = pepp[i % 2]; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 24, 0, 7); c.fill(); c.fillStyle = 'rgba(255,170,120,.35)'; c.beginPath(); c.arc(cx + Math.cos(a) * r - 6, cy + Math.sin(a) * r - 6, 8, 0, 7); c.fill(); }
+    for (let i = 0; i < 22; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 205; c.fillStyle = gr[i % 2]; c.save(); c.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); c.rotate(rnd() * 6); c.fillRect(-14, -4, 28, 8); c.restore(); }
+    for (let i = 0; i < 14; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 200; c.strokeStyle = ol[i % 2]; c.lineWidth = 7; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 9, 0, 7); c.stroke(); }
+    c.strokeStyle = 'rgba(70,30,10,.35)'; c.lineWidth = 3; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(cx - Math.cos(a) * 240, cy - Math.sin(a) * 240); c.lineTo(cx + Math.cos(a) * 240, cy + Math.sin(a) * 240); c.stroke(); }
+  });
+}
+function mPizza() {
+  const g = new THREE.Group(); const board = lathe([[0, 0], [1.38, 0], [1.42, .02], [1.42, .08], [1.38, .1], [0, .1]], new THREE.MeshStandardMaterial({ map: woodTex('#c98d4a'), roughness: .55 }), 56); g.add(board);
+  const hd = RB(.34, .08, .9, .03, std(0xb87c3c, .55), 2); hd.position.set(0, .05, 1.78); g.add(hd);
+  const crust = new THREE.Mesh(new THREE.TorusGeometry(1.08, .12, 14, 56), std(0xD39547, .7)); crust.rotation.x = Math.PI / 2; crust.position.y = .2; crust.scale.set(1, 1, 1.0); g.add(crust);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(1.1, 56), new THREE.MeshStandardMaterial({ map: pizzaTopTex(), roughness: .35 })); top.rotation.x = -Math.PI / 2; top.position.y = .205; g.add(top);
+  const base = cyl(1.08, 1.08, .14, std(0xE9C27A, .8), 56); base.position.y = .12; g.add(base);
+  g.scale.setScalar(.85); return g;
+}
+function mBaguette() {
+  const g = new THREE.Group(), bread = new THREE.MeshPhysicalMaterial({ color: 0xD49A52, roughness: .65 });
+  const top = new THREE.Mesh(new THREE.CapsuleGeometry(.24, 1.5, 10, 24), bread); top.rotation.z = Math.PI / 2; top.scale.set(1, 1, .8); top.position.y = .62; g.add(top);
+  const bot = new THREE.Mesh(new THREE.CapsuleGeometry(.24, 1.5, 10, 24), bread); bot.rotation.z = Math.PI / 2; bot.scale.set(1, .6, .8); bot.position.y = .15; g.add(bot);
+  for (let i = 0; i < 5; i++) { const s = RB(.12, .014, .06, .006, std(0xF0D9A8, .7), 1); s.position.set(-.6 + i * .3, .84, 0); s.rotation.set(0, 0, 0); s.rotation.y = .4; g.add(s); }
+  const lett = new THREE.Mesh(new THREE.TorusGeometry(.2, .045, 8, 30), std(0x78b142, .6)); lett.rotation.x = Math.PI / 2; lett.scale.set(3.5, 1, 1); lett.position.y = .4; g.add(lett);
+  g.add(at(RB(1.9, .07, .42, .02, std(0xC7392E, .4), 1), 0, .34, 0)); g.add(at(RB(1.9, .07, .42, .02, std(0xF2B54B, .4), 1), 0, .26, 0)); g.add(at(RB(1.85, .1, .4, .03, std(0xc47a68, .6), 1), 0, .2, 0));
+  g.scale.setScalar(.8); return g;
+}
+function mMug(withLogo = true) {
+  const g = new THREE.Group(); const outer = [[.3, 0], [.37, .04], [.5, .32], [.6, .78], [.65, 1.15], [.645, 1.2]]; const prof = [[0, 0], ...outer, [.595, 1.2], [.575, 1.1], [.47, .6], [.3, .2], [0, .15]];
+  const cer = new THREE.MeshPhysicalMaterial({ color: 0xFBF6EA, roughness: .22, clearcoat: .7, clearcoatRoughness: .12, side: THREE.DoubleSide });
+  const cup = lathe(prof, cer, 64); cup.position.y = .08; g.add(cup);
+  const cof = new THREE.Mesh(new THREE.CircleGeometry(.565, 48), std(0x5a3418, .3)); cof.rotation.x = -Math.PI / 2; cof.position.y = 1.04; g.add(cof);
+  const crema = new THREE.Mesh(new THREE.RingGeometry(.3, .56, 40), std(0xb07a42, .35, 0, { transparent: true, opacity: .8 })); crema.rotation.x = -Math.PI / 2; crema.position.y = 1.045; g.add(crema);
+  const hd = new THREE.Mesh(new THREE.TorusGeometry(.26, .06, 14, 28, Math.PI * 1.15), cer); hd.position.set(.68, .72, 0); hd.rotation.z = -Math.PI * 1.15 / 2; g.add(hd);
+  g.add(lathe([[0, 0], [.5, 0], [.95, .03], [1.14, .1], [1.18, .14], [1.14, .135], [.95, .075], [.4, .06], [0, .06]], cer, 64));
+  if (withLogo) { const yT = .92, yB = .45, rT = interp(outer, yT) + .014, rB = interp(outer, yB) + .014; g.add(labelBand(rT, rB, yT - yB, (yT + yB) / 2 + .08, -Math.PI / 2 + .35)); }
+  for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .2, depthWrite: false })); s.position.set((i - 1) * .12, 1.5 + i * .3, 0); g.add(s); (g.userData.steam ||= []).push(s); }
+  g.scale.setScalar(.9); return g;
+}
+function mPlate(r = 1.1) { return lathe([[0, 0], [r * .62, 0], [r * .92, .05], [r, .14], [r * .97, .15], [r * .9, .08], [0, .06]], new THREE.MeshPhysicalMaterial({ color: 0xF8F4EA, roughness: .2, clearcoat: .8, side: THREE.DoubleSide }), 48); }
+function mMilkshake() {
+  const g = new THREE.Group(), prof = [[0, 0], [.4, 0], [.46, .05], [.6, 1.6], [.62, 1.64], [.57, 1.64], [.43, .12], [0, .12]]; g.add(lathe(prof, glassMat(.22), 48));
+  g.add(lathe([[0, .13], [.42, .13], [.55, 1.3], [0, 1.3]], new THREE.MeshStandardMaterial({ color: 0xE8C7A0, roughness: .35 }), 40));
+  const cm = std(0xFFF8EA, .5); for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.4 - i * .08, .13 - i * .018, 12, 32), cm); t.rotation.x = Math.PI / 2; t.position.y = 1.4 + i * .13; g.add(t); } const tip = new THREE.Mesh(new THREE.ConeGeometry(.1, .3, 12), cm); tip.position.y = 2.0; g.add(tip);
+  const chs = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 40 }, (_, i) => { const u = i / 39, a = u * Math.PI * 6; return new THREE.Vector3(Math.cos(a) * (.4 - u * .22), 1.4 + u * .5, Math.sin(a) * (.4 - u * .22)); })), 120, .025, 6), std(0x3a1f12, .25)); g.add(chs);
+  const straw = cyl(.04, .04, 2, std(0xC7392E, .4), 8); straw.position.set(.15, 1.1, .05); straw.rotation.z = -.12; g.add(straw);
+  g.scale.setScalar(.8); return g;
+}
+
+// ── mobiliario ──────────────────────────────────────────────────────────
+function mChair() {
+  const W = std(0xF6F3EC, .38), P = []; const add = (g, m) => P.push({ g, m });
+  add(new RoundedBoxGeometry(.46, .05, .44, 2, .02), MX(0, .46, 0)); // asiento
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(new THREE.CylinderGeometry(.022, .016, .46, 8), MX(sx * .19, .23, sz * .18, sz * -.1, 0, sx * .08));
+  add(new THREE.CylinderGeometry(.012, .012, .34, 6), MX(0, .16, .17, 0, 0, Math.PI / 2)); add(new THREE.CylinderGeometry(.012, .012, .32, 6), MX(0, .16, -.17, 0, 0, Math.PI / 2));
+  add(new RoundedBoxGeometry(.5, .05, .04, 2, .015), MX(0, .98, -.2, -.1)); // travesaño superior
+  for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(.02, .02, .55, 8), MX(sx * .21, .72, -.2, -.1));
+  for (let i = 0; i < 7; i++) add(new THREE.CylinderGeometry(.011, .011, .45, 6), MX(-.18 + i * .06, .74, -.2, -.1));
+  const m = mergeMat(P, W); const g = new THREE.Group(); g.add(m); return g;
+}
+function mTable(sz = .85) {
+  const g = new THREE.Group(), wood = new THREE.MeshPhysicalMaterial({ map: woodTex('#b56a34', [1, 1]), roughness: .35, clearcoat: .55, clearcoatRoughness: .3 }), blk = std(0x14110e, .45, .7);
+  const top = RB(sz, .045, sz, .02, wood, 3); top.position.y = .74; g.add(top); const edge = RB(sz - .08, .06, sz - .08, .015, std(0x4a2a15, .6), 2); edge.position.y = .70; g.add(edge);
+  g.add(at(cyl(.03, .035, .7, blk, 12), 0, .37, 0)); g.add(at(cyl(.1, .12, .04, blk, 20), 0, .02, 0));
+  for (const ry of [0, Math.PI / 2]) { const f = RB(.5, .03, .06, .015, blk, 2); f.position.y = .03; f.rotation.y = ry; g.add(f); }
+  g.add(at(cyl(.15, .15, .025, blk, 20), 0, .72, 0)); return g;
+}
+function mPendant(r = .42, hang = 1.2) {
+  const g = new THREE.Group(); const wk = wickerTex();
+  const shade = lathe([[.045, 0], [.09, -.05], [.22 * r / .42, -.2 * r / .42], [.62 * r / .42, -.62 * r / .42], [.7 * r / .42, -.78 * r / .42]].map(p => [p[0] * (r / .42), p[1] * (r / .42)]), new THREE.MeshStandardMaterial({ map: wk, roughness: .8, side: THREE.DoubleSide, emissive: 0x3a2205, emissiveIntensity: .25 }), 36); g.add(shade);
+  g.add(at(cyl(.008, .008, hang, std(0x222, .6), 6), 0, hang / 2, 0));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(.06, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe6b0 })); bulb.position.y = -.26 * (r / .42); g.add(bulb); g.userData.bulb = bulb; return g;
+}
+function mCageLamp() { const g = new THREE.Group(); const m = std(0x15120f, .5, .5); const pts = [[0, 0], [.1, -.32], [.3, -.32], [.3, 0]]; const fr = []; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; const rod = cyl(.008, .008, .46, m, 6); rod.position.set(Math.cos(a) * .17, -.2, Math.sin(a) * .17); rod.rotation.set(Math.sin(a) * .22, 0, -Math.cos(a) * .22); g.add(rod); } const b = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe0a0 })); b.position.y = -.2; g.add(b); g.add(at(cyl(.006, .006, 1.4, m, 6), 0, .7, 0)); return g; }
+function mPlant(h = 1.2, pot = 0x3a3a38) {
+  const g = new THREE.Group(); g.add(lathe([[0, 0], [.22, 0], [.3, .45], [.32, .5], [.28, .5], [.2, .12], [0, .1]], std(pot, .6), 20)); g.add(at(cyl(.28, .28, .03, std(0x3a2615, .9), 16), 0, .46, 0));
+  const lm = [std(0x2f7a38, .5, 0, { side: THREE.DoubleSide }), std(0x3f9b46, .5, 0, { side: THREE.DoubleSide }), std(0x256a30, .5, 0, { side: THREE.DoubleSide })];
+  for (let i = 0; i < 24; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(.2, 10, 8), lm[i % 3]); l.scale.set(.35, 1.2 + rnd() * .8, .12); const a = rnd() * 6.28, d = rnd() * .15, tilt = .25 + rnd() * .6; l.position.set(Math.cos(a) * d, .5 + h * .45, Math.sin(a) * d); l.rotation.set(Math.sin(a) * tilt, 0, -Math.cos(a) * tilt); l.scale.multiplyScalar(h); g.add(l); }
+  return g;
+}
+function mTree() {
+  const g = new THREE.Group(); const bark = std(0xb9ad9a, .9); const tr = cyl(.2, .3, 3.2, bark, 10); tr.position.y = 1.6; g.add(tr);
+  for (const [x, z, a] of [[.35, 0, .5], [-.3, .1, -.45], [0, -.3, .3]]) { const br = cyl(.07, .12, 1.8, bark, 7); br.position.set(x, 3.4, z); br.rotation.set(a * .6, 0, -a); g.add(br); }
+  const lm = [std(0x4f8a3a, .85), std(0x62a043, .85), std(0x3f7a30, .85)]; for (let i = 0; i < 26; i++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(.7 + rnd() * .7, 1), lm[i % 3]); s.position.set((rnd() - .5) * 4.2, 3.6 + rnd() * 1.8, (rnd() - .5) * 3.5); g.add(s); } return g;
+}
+function mBottleSmall(c) { const g = new THREE.Group(); g.add(lathe([[0, 0], [.05, 0], [.05, .14], [.025, .19], [.025, .26], [0, .26]], std(c, .25, 0, { transparent: true, opacity: .9 }), 12)); return g; }
+
+// ── sistema de piezas de tienda ──────────────────────────────────────────
+function buildDisplayCase(parent, x, z, len, rotY, foods) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex('#b8742f', [3, 1]), roughness: .5 });
+  const body = RB(len, 1.0, .85, .02, wood, 2); body.position.set(0, .5, 0); g.add(body);
+  for (let i = 0; i < Math.floor(len / .13); i++) { const s = RB(.07, .9, .05, .012, std(i % 2 ? 0xc98a43 : 0xb8742f, .45), 1); s.position.set(-len / 2 + .08 + i * .13, .5, .44); g.add(s); }
+  const toe = RB(len + .04, .12, .9, .02, std(0x2a1a10, .6), 1); toe.position.set(0, .06, 0); g.add(toe);
+  const cglass = glassMat(.14, 0xdff0ff); const gl = RB(len - .06, .72, .78, .02, cglass, 1); gl.position.set(0, 1.4, 0); g.add(gl);
+  const frame = std(0x2a1a10, .5, .4);
+  for (const sx of [-1, 1]) { const p = cyl(.018, .018, .74, frame, 8); p.position.set(sx * (len / 2 - .03), 1.4, .38); g.add(p); const p2 = p.clone(); p2.position.z = -.38; g.add(p2); }
+  const top = RB(len + .06, .05, .92, .02, new THREE.MeshPhysicalMaterial({ color: 0xF4F0E6, roughness: .2, clearcoat: .8 }), 2); top.position.set(0, 1.025, 0); g.add(top);
+  const rf = RB(len, .04, .86, .015, frame, 1); rf.position.set(0, 1.78, 0); g.add(rf);
+  const led = RB(len - .2, .02, .05, .005, new THREE.MeshBasicMaterial({ color: 0xfff0d0 }), 1); led.position.set(0, 1.74, .3); g.add(led);
+  for (const y of [1.05, 1.42]) { const tray = RB(len - .12, .025, .7, .01, new THREE.MeshStandardMaterial({ map: woodTex('#e6b878', [2, 1]), roughness: .4 }), 1); tray.position.set(0, y + .02, 0); g.add(tray); }
+  // comida sobre bandejas
+  const per = Math.floor((len - .3) / .42);
+  for (let row = 0; row < 2; row++) for (let i = 0; i < per; i++) { const f = foods((i + row * 3) % foods.length, row, i); if (!f) continue; f.scale.multiplyScalar(1.45); f.position.set(-len / 2 + .35 + i * .42 + (rnd() - .5) * .04, row ? 1.45 : 1.08, -.08 + (rnd() - .5) * .1); g.add(f); }
+  // cartelitos
+  return g;
+}
+function foodByIndex(k) {
+  const mk = [() => { const o = mCheesecake('maracuya'); o.scale.setScalar(.15); o.rotation.y = 2.4; return o; }, () => { const o = mCroissant(); o.scale.setScalar(.2); o.rotation.y = rnd() * 6; return o; }, () => { const o = mFigTart(); o.scale.setScalar(.15); return o; }, () => { const o = mMacarons(); o.scale.setScalar(.14); return o; }, () => { const o = mCake(); o.scale.setScalar(.15); return o; }, () => { const o = mEclair(); o.scale.setScalar(.17); o.rotation.y = .6; return o; }, () => { const o = mCheesecake('crema'); o.scale.setScalar(.15); o.rotation.y = 2; return o; }];
+  return mk[k % mk.length]();
+}
+
+function buildBakeryShelf(parent, x, z, rotY) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; parent.add(g);
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex('#c98d4a', [2, 2]), roughness: .55 });
+  for (const sx of [-1, 1]) g.add(at(RB(.08, 2.3, .55, .02, wood, 2), sx * .8, 1.15, 0));
+  for (const y of [.15, .8, 1.35, 1.9, 2.3]) g.add(at(RB(1.7, .05, .55, .015, wood, 2), 0, y, 0));
+  g.add(at(RB(1.7, 2.3, .03, .01, std(0x8a5a2a, .7), 1), 0, 1.15, -.27));
+  const bread = new THREE.MeshPhysicalMaterial({ color: 0xC98A45, roughness: .75 });
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(.16, 14, 10), bread); l.scale.set(1.5, .65, .75); l.position.set(-.55 + i * .36, .86 + r * .55 + .1, 0); l.rotation.y = (rnd() - .5) * .5; g.add(l); const sc = RB(.18, .012, .02, .004, std(0xf2dca8, .8), 1); sc.position.set(l.position.x, l.position.y + .1, 0); g.add(sc); }
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .6, 6, 12), bread); b.rotation.z = Math.PI / 2; b.position.set(-.5 + i * .33, 1.97, 0); g.add(b); }
+  return g;
+}
+function buildFridge(parent, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const red = new THREE.MeshPhysicalMaterial({ color: 0xC4261F, roughness: .28, clearcoat: .9 });
+  g.add(at(RB(.95, 2.0, .75, .03, red, 3), 0, 1.0, 0)); g.add(at(RB(.78, 1.5, .03, .01, glassMat(.18, 0xcfe8ff), 1), 0, 1.0, .385));
+  for (let y = .4; y < 1.7; y += .38) { g.add(at(RB(.74, .015, .6, .004, std(0xdde, .3, .5), 1), 0, y, .02)); for (let i = 0; i < 6; i++) { const b = mBottleSmall([0xdd3b2e, 0xf2b54b, 0x6fae48, 0x3a8dcb, 0xeeeeee][(i + Math.round(y * 5)) % 5]); b.scale.setScalar(1.2); b.position.set(-.3 + i * .12, y + .01, .2); g.add(b); } }
+  g.add(at(RB(.84, .12, .02, .005, new THREE.MeshBasicMaterial({ color: 0xfff6dc }), 1), 0, 1.8, .388));
+  return g;
+}
+function buildRedCabinet(parent, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex('#8c2f1e', [1, 1]), roughness: .45 }), dk = std(0x5a1a10, .5);
+  g.add(at(RB(1.8, .95, .6, .02, wood, 2), 0, .475, 0));
+  for (let i = -1; i <= 1; i += 2) { g.add(at(RB(.78, .78, .02, .01, dk, 1), i * .44, .475, .31)); g.add(at(cyl(.012, .012, .12, brass(), 8), i * .08 + (i > 0 ? .02 : -.02), .55, .34)); }
+  g.add(at(RB(1.85, .05, .66, .015, new THREE.MeshStandardMaterial({ map: woodTex('#a64a28', [1, 1]), roughness: .3 }), 2), 0, .98, 0));
+  g.add(at(RB(1.8, 1.1, .45, .02, wood, 2), 0, 1.58, -.07)); g.add(at(RB(.78, .9, .02, .01, dk, 1), -.44, 1.58, .16)); g.add(at(RB(.78, .9, .02, .01, dk, 1), .44, 1.58, .16));
+  const pos = RB(.3, .22, .02, .01, std(0x111, .3), 1); pos.position.set(.3, 1.14, .02); pos.rotation.x = -.25; g.add(pos); const scr = new THREE.Mesh(new THREE.PlaneGeometry(.26, .17), new THREE.MeshBasicMaterial({ color: 0x4b8bd6 })); scr.position.set(.3, 1.145, .03); scr.rotation.x = -.25; g.add(scr);
+  for (let i = 0; i < 3; i++) { const nh = RB(.14, .12, .08, .01, std(0xf3efe6, .5), 1); nh.position.set(-.6 + i * .2, 1.06, .05); g.add(nh); }
+  return g;
+}
+function buildEspresso(parent, x, y, z) {
+  const em = new THREE.Group(); em.position.set(x, y, z); parent.add(em);
+  em.add(at(RB(1.2, .62, .6, .07, steel(), 4), 0, .35, 0)); em.add(at(RB(1.26, .05, .65, .02, blackM(), 2), 0, .69, 0));
+  [-.3, .3].forEach(dx => { em.add(at(cyl(.07, .07, .1, steel(), 16), dx, .12, .3)); em.add(at(cyl(.06, .06, .04, blackM(), 16), dx, .04, .32)); em.add(at(cyl(.02, .02, .3, std(0x111, .5), 8), dx, .04, .5, Math.PI / 2)); });
+  em.add(at(cyl(.065, .065, .03, steel(), 18), 0, .46, .3, Math.PI / 2)); for (let k = 0; k < 4; k++) em.add(at(cyl(.06, .05, .07, std(0xF7ECD9, .4), 12), -.36 + k * .24, .74, 0));
+  return em;
+}
+function buildShelf(parent, x, y, z, w) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const wood = new THREE.MeshStandardMaterial({ map: woodTex('#c98d4a', [2, 1]), roughness: .5 });
+  g.add(at(RB(w, .05, .3, .01, wood, 1), 0, 0, 0)); g.add(at(RB(w - .2, .03, .03, .006, new THREE.MeshBasicMaterial({ color: 0xffe9b8 }), 1), 0, -.05, .1));
+  const jars = [0x7a2c24, 0xC98B3E, 0xF4EAD6, 0x6D7961];
+  for (let i = 0; i < Math.floor(w / .3); i++) { const j = lathe([[0, 0], [.09, 0], [.1, .02], [.1, .22], [.09, .25], [.07, .27], [0, .27]], glassMat(.4, 0xe6efe6), 16); j.position.set(-w / 2 + .25 + i * .3, .03, 0); g.add(j); const cnt = lathe([[0, .02], [.075, .02], [.075, .18], [0, .18]], std(jars[i % 4], .6), 12); cnt.position.copy(j.position); g.add(cnt); }
+  return g;
+}
+
+
+const story = $('#recorrido'), mos = $$('.mo3'), dots = $$('.sdots i');
+const CAPS = [0, .1, .22, .36, .5, .64, .78, .9];
+let S = null, lastMo = -1;
+const D = 14; // profundidad del local
+
+// ── cámara: [p, [x,y,z], [lx,ly,lz]] ────────────────────────────────────
+const KEYS = [
+  [0, [0, 1.9, 19], [-1, 2.3, 0]],
+  [.08, [-1.2, 1.8, 13], [-1.5, 2.0, 0]],
+  [.16, [-3.4, 1.65, 7.6], [-3.7, 1.7, -1]],
+  [.22, [-3.7, 1.6, 3.2], [-3.7, 1.5, -6]],
+  [.3, [-3.6, 1.55, -1.2], [-5.4, 1.3, -4.2]],
+  [.4, [-1.2, 1.5, -3.0], [2.5, 1.0, -7.5]],
+  [.5, [-2.2, 1.5, -6.4], [-4.5, 1.3, -9.0]],
+  [.6, [-2.3, 1.5, -7.6], [-4.5, 1.3, -10.2]],
+  [.7, [-2.0, 1.6, -6.6], [-1.5, 1.2, -10.3]],
+  [.8, [-1.6, 1.7, -6.6], [-1.2, 1.2, -10.3]],
+  [.9, [0, 1.6, -6.5], [2.2, 1.3, -13]],
+  [1, [-3, 1.7, -2.5], [0, 1.6, -12]],
+];
+const mkc = (j, i) => curve(KEYS.map(k => [k[0], k[j][i]]));
+const cx = [0, 1, 2].map(i => mkc(1, i)), lx = [0, 1, 2].map(i => mkc(2, i));
+
+async function setup({ scene, camera, renderer }) {
+  try { await Promise.all([document.fonts.load('150px Yellowtail'), document.fonts.load('64px Caveat'), document.fonts.load('600 38px Figtree')]); } catch (e) { }
+  await new Promise(res => { const im = new Image(); im.onload = () => { setLogoImg(im); res(); }; im.onerror = res; im.src = 'marca/logo.jpg'; });
+  const SKY = 0xc9dfe8; scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 38, 110);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .55;
+  const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.position.set(9, 15, 16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 12; sc.bottom = -10; sc.near = 1; sc.far = 60; sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; scene.add(sun);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.add(new THREE.HemisphereLight(0xdceeff, 0x9b8b72, .8));
+  const root = new THREE.Group(); scene.add(root);
+  const WALL = std(0xf2efe7, .85), SAGEM = std(SAGE, .75), TRIM = std(0x1d1a17, .5, .3), WOOD = new THREE.MeshStandardMaterial({ map: woodTex('#c98d4a', [3, 1]), roughness: .6 });
+  const box = (w, h, d, m, x, y, z, par = root, cast = true) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; par.add(o); return o; };
+  const plane = (w, h, m, x, y, z, ry = 0, par = root) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.y = ry; par.add(o); return o; };
+
+  // ── calle y vereda ──
+  const asphalt = canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#4b4d51'; c.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(${rnd() < .5 ? 255 : 0},${rnd() < .5 ? 255 : 0},${rnd() < .5 ? 255 : 0},.05)`; c.fillRect(rnd() * w, rnd() * h, 2, 2); } }, [24, 24]);
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ map: asphalt, roughness: .95 })); street.rotation.x = -Math.PI / 2; street.position.set(0, -.2, 0); street.receiveShadow = true; scene.add(street);
+  const sw = box(44, .2, 4.2, new THREE.MeshStandardMaterial({ map: concreteTex(), roughness: .9 }), 0, -.1, 2.1, root, false); sw.receiveShadow = true;
+  box(44, .22, .22, std(0xb8b4aa, .8), 0, -.09, 4.3, root, false);
+  for (let i = -18; i <= 18; i += 6) box(2.6, .01, .16, std(0xe8e2c8, .8), i, -.19, 12, root, false);
+  for (const gx of [-30, -22, 22, 30]) { // casas vecinas (siluetas)
+    const h = 3.6 + rnd() * 1.4; box(7.6, h, 9, std([0xd9cdb8, 0xc7d1c4, 0xe2d6c6, 0xcdbfae][Math.abs(gx) % 4], .9), gx, h / 2, -4.5, root); box(7.8, .3, 9.2, std(0xaca497, .9), gx, h + .1, -4.5, root);
+    box(2, 1.4, .08, glassMat(.5, 0x6aa0c0), gx, 2, .05, root, false);
+  }
+
+  // ── cáscara del local ──
+  const W = 6, H = 4.4, T = .26;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, D), new THREE.MeshStandardMaterial({ map: tileTex([W * 2 / .8, D / .8]), roughness: .38, metalness: 0 })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, .005, -D / 2); floor.receiveShadow = true; root.add(floor);
+  box(W * 2 + T * 2, .12, D + T, std(0x8f8d86, .9), 0, -.07, -D / 2 + .1, root, false);
+  // paredes laterales y fondo
+  const wallL = box(T, H, D, WALL, -W - T / 2, H / 2, -D / 2), wallR = box(T, H, D, WALL, W + T / 2, H / 2, -D / 2); box(W * 2 + T * 2, H, T, WALL, 0, H / 2, -D - T / 2);
+  // cielo raso de listones
+  const ceil = box(W * 2, .1, D - .3, new THREE.MeshStandardMaterial({ map: woodTex('#b7803f', [6, 6]), roughness: .6 }), 0, 3.55, -D / 2 - .15, root, false);
+  for (let z = 0; z > -D; z -= 1.2) box(W * 2, .12, .08, std(0x7a4f25, .6), 0, 3.46, z - .6, root, false);
+  box(W * 2 + T * 2, .1, D - .5, std(0x8f8d86, .9), 0, H + .02, -D / 2 - .35, root, false); // techo
+  // pared izquierda interior: listones verticales de madera
+  { const g = new THREE.Group(); for (let z = -.3; z > -D + .2; z -= .3) { const s = RB(.08, 3.1, .2, .015, std(((z * 10) | 0) % 2 ? 0xc9904e : 0xb67f3f, .55), 1); s.position.set(-W + .08, 1.65, z); g.add(s); } root.add(g); }
+  // pared derecha: muro vegetal + neón
+  plane(D * .62, 2.8, new THREE.MeshStandardMaterial({ map: leafWallTex(), roughness: .9 }), W - .03, 1.95, -D * .5 + .6, -Math.PI / 2);
+  { const [a, b] = [-3.3, -10.8]; box(.14, .1, b - a - 0, std(0x5a3a1c, .7), 0, 0, 0, new THREE.Group()); }
+  const neon = plane(2.6, 1.3, new THREE.MeshBasicMaterial({ map: neonTex(), transparent: true, depthWrite: false, toneMapped: false }), W - .08, 2.2, -7.5, -Math.PI / 2); S_neon = neon;
+  const neonL = new THREE.PointLight(0xff4fae, 9, 6, 1.6); neonL.position.set(W - .8, 2.2, -7.5); root.add(neonL);
+  for (const z of [-3.6, -11.2]) box(.1, 2.9, .12, std(0x5a3a1c, .7), W - .03, 1.95, z, root, false);
+
+  box(W * 2, 1.1, .1, SAGEM, 0, .55, -D + .05, root, false); box(W * 2, .06, .14, std(0xdad6cb, .7), 0, 1.12, -D + .07, root, false);
+  { const cb = plane(1.5, 1.9, new THREE.MeshStandardMaterial({ map: chalkTex(), roughness: .9 }), -.3, 2.3, -D + .03); box(1.62, 2.02, .04, std(0x6e4a2a, .7), -.3, 2.3, -D + .0, root, false); }
+  // ── fachada ──
+  const FZ = 0;
+  for (const sx of [-1, 1]) { box(4.7, .6, T, std(0x9a9890, .8), sx * 3.65, .3, FZ - T / 2); }
+  box(12, 1.4, T, SAGEM, 0, 3.7, FZ - T / 2); box(12.52, .5, T + .16, WALL, .13, 4.65, FZ - T / 2 + .04); box(12.52, .1, T + .22, std(0xdad6cb, .8), .13, 4.43, FZ - T / 2 + .06);
+  // extensión izquierda (pared blanca con rombo burdeos)
+  box(4, H, T, WALL, -W - 2, H / 2, FZ - T / 2); box(4, .5, T + .16, WALL, -W - 2, 4.65, FZ - T / 2 + .04); box(4, .1, T + .22, std(0xdad6cb, .8), -W - 2, 4.43, FZ - T / 2 + .06);
+  plane(1.7, 1.7, new THREE.MeshBasicMaterial({ map: diamondTex(), transparent: true, toneMapped: false }), -W - 1.9, 2.7, FZ + .02);
+  { const g = new THREE.Group(); g.position.set(-W - 2.3, 1.4, FZ + .04); for (const [w, h, x, y] of [[.9, 1.2, 0, 0], [.04, 1.2, 0, 0], [.9, .04, 0, 0]]) { }; const fr = box(1.1, 1.5, .06, TRIM, 0, 0, 0, g); const gl = box(.9, 1.3, .02, glassMat(.55, 0x222a30), 0, 0, .04, g); for (let i = -2; i <= 2; i++) box(.025, 1.3, .03, TRIM, i * .17, 0, .07, g); for (let i = -3; i <= 3; i++) box(.9, .02, .03, TRIM, 0, i * .17, .07, g); root.add(g); }
+  // ventanales (de izquierda a derecha, como la foto): [B chica] [puertas] [la Bizcotela] [B grande + arco + neón] [la Bizcotela café·pastelería]
+  const glass = glassMat(.12, 0xe8f4ff);
+  const DX = -3.7, DW = 1.0; // centro de las puertas y ancho de cada hoja
+  const panes = [[-6, -4.7], [-2.7, -.25], [-.25, 2.7], [2.7, 6]];
+  for (const [x0, x1] of panes) box(x1 - x0, 2.4, .03, glass, (x0 + x1) / 2, 1.8, FZ - .13, root, false);
+  for (const x of [-6, -4.7, -2.7, -.25, 2.7, 6]) box(.08, 2.4, .12, TRIM, x, 1.8, FZ - .13, root, false);
+  for (const [x0, x1] of [[-6, -4.7], [-2.7, 6]]) { const c = (x0 + x1) / 2, w = x1 - x0; box(w, .07, .12, TRIM, c, 3.0, FZ - .13, root, false); box(w, .07, .12, TRIM, c, .62, FZ - .13, root, false); }
+  box(2.4, .07, .12, TRIM, DX, 3.0, FZ - .13, root, false);
+  // zócalo gris bajo la ventana izquierda y jardinera de concreto delante de las demás
+  box(1.3, .6, T, std(0x9a9890, .8), -5.35, .3, FZ - T / 2); box(8.7, .6, T, std(0x9a9890, .8), 1.65, .3, FZ - T / 2);
+  box(8.9, .55, .5, new THREE.MeshStandardMaterial({ map: concreteTex(), roughness: .9 }), 1.7, .275, FZ + .27);
+  const vin = (tex, w, h, x, y) => plane(w, h, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }), x, y, FZ + .015);
+  vin(vinylTex(), 2.2, .55, -1.45, 1.75); // "la Bizcotela" (vidrio 2)
+  vin(vinylTex(), 2.9, .72, 4.35, 1.75); // "la Bizcotela café · pastelería" (vidrio 4)
+  vin(bMarkTex(), .9, .9, -5.35, 1.7); // B chica (vidrio 1)
+  { const g = new THREE.Group(); g.position.set(1.2, 1.65, FZ + .02); root.add(g); // vidrio 3: B grande con arco de texto
+    const bt = canvasTex(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#f6efe0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 380px Georgia, serif'; c.fillText('B', w / 2 + 10, h / 2 + 40); c.font = '600 42px Figtree, sans-serif'; const s = 'CAFÉ · PASTELERÍA'; for (let i = 0; i < s.length; i++) { const a = Math.PI * .98 + i / (s.length - 1) * Math.PI * .5; c.save(); c.translate(w / 2 + Math.cos(a) * 215, h / 2 + 30 + Math.sin(a) * 215); c.rotate(a + Math.PI / 2); c.fillText(s[i], 0, 0); c.restore(); } });
+    g.add(new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: bt, transparent: true, depthWrite: false, toneMapped: false }))); }
+  // toldo a rayas
+  { const aw = awningTex(); aw.repeat.set(1.4, 1); const g = new THREE.Group(); g.position.set(0, 3.02, FZ); const geo = new THREE.PlaneGeometry(W * 2 + .6, 1.7, 1, 1); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: aw, roughness: .85, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2 + .2; m.position.set(0, -.15, .8); m.castShadow = true; g.add(m); const val = new THREE.Mesh(new THREE.PlaneGeometry(W * 2 + .6, .3), new THREE.MeshStandardMaterial({ map: aw, roughness: .85, side: THREE.DoubleSide })); val.position.set(0, -.52, 1.6); val.castShadow = true; g.add(val); for (const sx of [-1, 1]) box(.05, .05, 1.7, TRIM, sx * (W + .3), -.2, .8, g); root.add(g); }
+  // puertas dobles
+  const doors = [];
+  for (const sx of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(DX + sx * DW, 0, FZ - .1); root.add(g); const leaf = new THREE.Group(); g.add(leaf);
+    const dx = -sx * DW / 2; box(DW, 2.45, .05, glass, dx, 1.3, 0, leaf, false);
+    for (const [w, h, x, y] of [[DW, .08, 0, 2.5], [DW, .16, 0, .08], [.08, 2.45, -DW / 2 + .04, 1.3], [.08, 2.45, DW / 2 - .04, 1.3], [DW, .06, 0, 1.0]]) box(w, h, .08, TRIM, dx + x, y, 0, leaf, false);
+    if (sx > 0) plane(.5, .5, new THREE.MeshBasicMaterial({ map: bMarkTex(), transparent: true, depthWrite: false, toneMapped: false }), dx, 1.55, .05, 0, leaf);
+    else plane(.7, .22, new THREE.MeshBasicMaterial({ map: vinylTex(), transparent: true, depthWrite: false, toneMapped: false }), dx, 1.5, .05, 0, leaf);
+    const hd = cyl(.015, .015, .5, brass(), 8); hd.position.set(dx - sx * (DW / 2 - .1), 1.1, .08); leaf.add(hd);
+    doors.push(g);
+  }
+  box(2.0, .55, .03, glass, DX, 2.75, FZ - .13, root, false);
+  box(2.1, .06, .1, TRIM, DX, 2.5, FZ - .12, root, false);
+  // letrero de pizarra
+  { const g = new THREE.Group(); g.position.set(-1.6, 0, 2.2); g.rotation.y = .12; root.add(g); for (const sz of [-1, 1]) { const l = box(.06, 1.3, .06, std(0x6e4a2a, .7), 0, .62, 0, g); l.position.z = sz * .22; l.rotation.x = -sz * .18; }
+    const b = plane(.75, .95, new THREE.MeshStandardMaterial({ map: chalkTex(), roughness: .9 }), 0, .72, .2 * 1.0, 0, g); b.rotation.x = -.18; b.position.z = .27 - .0; const b2 = b.clone(); b2.rotation.y = Math.PI; b2.rotation.x = .18; b2.position.z = -.27; g.add(b2); }
+  // árbol y macetas
+  { const t = mTree(); t.position.set(8.6, 0, 2.6); t.scale.setScalar(1.15); t.traverse(o => { if (o.isMesh) o.castShadow = true; }); root.add(t); for (const sx of [-1, 1]) { const p = mPlant(1.5, 0x2e2e2d); p.position.set(DX + sx * 1.75, 0, 1.0); root.add(p); } }
+  for (const [x, z] of [[-9, 4.5], [11, 4.5]]) { box(.15, 4.4, .15, std(0x4a4d52, .5, .6), x, 2.2, z, root); }
+
+  // ── interior: mobiliario ──
+  const bulbs = [], bulbLights = [];
+  const spots = [[-1.6, -3.4], [2.4, -3.4], [-1.6, -7.6], [2.4, -7.6], [3.9, -10.5], [-.8, -11]];
+  spots.forEach(([x, z], i) => { const p = mPendant(.42, 1.0); p.position.set(x, 3.05, z); p.userData = { i, y: 3.05 }; root.add(p); bulbs.push(p); });
+  [[0, -2.6], [3, -6.5], [-1.2, -9.5]].forEach(([x, z]) => { const l = new THREE.PointLight(0xffd5a0, 14, 9, 1.4); l.position.set(x, 3.0, z); root.add(l); bulbLights.push(l); });
+  const fill = new THREE.PointLight(0xfff0dd, 22, 16, 1.2); fill.position.set(0, 3.2, -3); root.add(fill);
+  const fill2 = new THREE.PointLight(0xfff0dd, 18, 14, 1.2); fill2.position.set(.5, 3.2, -9.5); root.add(fill2);
+  const props = [], steam = [];
+  const tbl = (x, z, n = 2) => { const t = mTable(.85); t.position.set(x, 0, z); root.add(t); t.traverse(o => { o.castShadow = true; o.receiveShadow = true; });
+    for (let k = 0; k < 4; k++) { const c = mChair(); const a = k * Math.PI / 2 + (rnd() - .5) * .25; c.position.set(Math.sin(a) * .66 + x, 0, Math.cos(a) * .66 + z); c.rotation.y = a + Math.PI + (rnd() - .5) * .2; if (k < n + 0) { } c.traverse(o => { o.castShadow = true; }); root.add(c); }
+    return t; };
+  const tp = [[1.2, -3.4], [3.8, -3.4], [1.2, -6.2], [3.8, -6.2], [1.2, -9.0], [3.8, -9.0]]; const tbls = tp.map(([x, z]) => tbl(x, z));
+  tbls.forEach((t, i) => { const mug = mMug(true); mug.scale.setScalar(.12); mug.position.set(i % 2 ? -.12 : .1, .765, i % 3 ? .1 : -.1); mug.rotation.y = i * 1.1; t.add(mug); steam.push(mug); if (i % 2 === 0) { const pl = mPlate(1.0); pl.scale.setScalar(.12); pl.position.set(.14, .765, -.08); t.add(pl); const cr = mCroissant(); cr.scale.setScalar(.12); cr.position.set(.14, .79, -.08); t.add(cr); } else { const pl = mPlate(1.0); pl.scale.setScalar(.12); pl.position.set(.1, .765, .1); t.add(pl); const ck = mCheesecake(); ck.scale.setScalar(.075); ck.position.set(.1, .79, .1); ck.rotation.y = 2.8; t.add(ck); } });
+  // mesas pegadas a la ventana (derecha) con sillas
+  for (const [x, z] of [[4.9, -1.5]]) { const t = mTable(.7); t.position.set(x, 0, z); root.add(t); for (const s of [-1, 1]) { const c = mChair(); c.position.set(x + s * .0, 0, z + s * .55); c.rotation.y = s > 0 ? Math.PI : 0; root.add(c); } }
+  // vitrina de postres (pared izquierda)
+  const foods = (k, row) => foodByIndex(k + row * 2);
+  const vit = buildDisplayCase(root, -4.55, -9.2, 4.6, Math.PI / 2, foods); vit.traverse(o => { o.castShadow = o.isMesh && !o.material.transparent; });
+  // cartelitos en la vitrina
+  // estantería de panes + mueble rojo + refri en el fondo
+  buildBakeryShelf(root, -5.6, -2.9, Math.PI / 2); buildBakeryShelf(root, -5.6, -4.7, Math.PI / 2);
+  buildRedCabinet(root, 3.2, -D + .5); buildFridge(root, 1.6, -D + .55); buildShelf(root, 3.2, 2.45, -D + .3, 2.0); buildShelf(root, 3.2, 2.0, -D + .3, 2.0);
+  // barra del café
+  { const g = new THREE.Group(); g.position.set(-1.2, 0, -10.3); root.add(g); const b = RB(4.4, 1.0, .9, .03, new THREE.MeshStandardMaterial({ map: woodTex('#a85f2c', [3, 1]), roughness: .45 }), 2); b.position.y = .5; b.castShadow = true; g.add(b); const top = RB(4.5, .06, 1.0, .02, new THREE.MeshPhysicalMaterial({ color: 0xF2EEE4, roughness: .2, clearcoat: .8 }), 2); top.position.y = 1.03; g.add(top);
+    buildEspresso(g, -1.3, 1.06, -.05); for (let i = 0; i < 3; i++) { const m = mMug(true); m.scale.setScalar(.14); m.position.set(-.2 + i * .36, 1.06, .1); m.rotation.y = i; g.add(m); steam.push(m); }
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.36, 28, 16, 0, 6.283, 0, Math.PI / 2), glassMat(.16, 0xeaf6ff)); dome.position.set(1.5, 1.2, .08); g.add(dome); const dp = lathe([[0, 0], [.4, 0], [.42, .04], [0, .04]], std(0xf5efe3, .3), 30); dp.position.set(1.5, 1.06, .08); g.add(dp); const cakeH = mCake(); cakeH.scale.setScalar(.2); cakeH.position.set(1.5, 1.14, .08); g.add(cakeH);
+    const pz = mPizza(); pz.scale.setScalar(.3); pz.position.set(.7, 1.07, .1); pz.rotation.y = .5; g.add(pz); props.push(pz);
+    const ms = mMilkshake(); ms.scale.setScalar(.16); ms.position.set(2.0, 1.06, .18); g.add(ms);
+    for (let i = 0; i < 4; i++) { const s = RB(.16, .08, .3, .02, std(0xC98B3E, .5), 1); } }
+  // taburetes de barra
+  for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.set(-2.6 + i * 1.2, 0, -9.3); const seat = cyl(.18, .16, .06, std(0x1d1a17, .5, .4), 20); seat.position.y = .68; g.add(seat); const pst = cyl(.025, .025, .66, std(0x1d1a17, .5, .5), 8); pst.position.y = .33; g.add(pst); const ring = new THREE.Mesh(new THREE.TorusGeometry(.14, .012, 6, 20), std(0x1d1a17, .5, .5)); ring.rotation.x = Math.PI / 2; ring.position.y = .22; g.add(ring); const base = cyl(.18, .2, .03, std(0x1d1a17, .5, .5), 20); base.position.y = .02; g.add(base); root.add(g); }
+  // plantas
+  [[5.4, -2.0, 1.4], [5.5, -12.6, 1.8], [-5.4, -12.8, 1.6]].forEach(([x, z, h]) => { const p = mPlant(h, 0x8a6a45); p.position.set(x, 0, z); root.add(p); });
+  // iluminación de la vitrina
+  const vl = new THREE.PointLight(0xfff4e0, 10, 6, 1.4); vl.position.set(-4.0, 2.0, -9.2); root.add(vl);
+
+  // polvo / partículas en el aire (luz solar)
+  const NP = 140, pp = new Float32Array(NP * 3), seed = []; for (let i = 0; i < NP; i++) { pp[i * 3] = (rnd() - .5) * 11; pp[i * 3 + 1] = .5 + rnd() * 3; pp[i * 3 + 2] = -rnd() * D; seed.push(rnd()); }
+  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pp, 3)), new THREE.PointsMaterial({ color: 0xfff1cf, size: .035, transparent: true, opacity: .55, depthWrite: false })); root.add(dust);
+  root.traverse(o => { if (o.isMesh && !o.userData.noshadow) o.receiveShadow = true; });
+  { const svg = await fetch('marca/bizco.svg').then(r => r.text()).catch(() => null); if (svg) { const im = new Image(); await new Promise(res => { im.onload = res; im.onerror = res; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('width="300" height="360"', 'width="600" height="720"')); }); const tx = new THREE.Texture(im); tx.colorSpace = THREE.SRGBColorSpace; tx.needsUpdate = true; tx.anisotropy = 8; const bz = new THREE.Mesh(new THREE.PlaneGeometry(.95, 1.14), new THREE.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: .04, toneMapped: false })); bz.position.set(-4.5, 2.4, -9.2); bz.rotation.y = Math.PI / 2 - .35; root.add(bz); bzSprite = bz; } }
+  S = { doors, bulbs, props, steam, dust, pp, seed, neon, bulbLights, sun };
+  camera.position.set(0, 1.9, 19);
+}
+let S_neon, bzSprite;
+const look = new THREE.Vector3();
+let prog;
+function setCap(p) {
+  let mi = 0; CAPS.forEach((c, i) => { if (p >= c) mi = i; });
+  if (mi !== lastMo) { lastMo = mi; mos.forEach((m, i) => m.classList.toggle('on', i === mi)); dots.forEach((d, i) => d.classList.toggle('on', i === mi)); }
+}
+function frame({ dt, time, pointer, reduced, camera }) {
+  if (!S) return;
+  prog ||= scrollProgress(story, 6);
+  const p = prog.update(dt, reduced), mv = reduced ? 0 : 1;
+  camera.position.set(cx[0](p) + pointer.x * .22, cx[1](p) - pointer.y * .1 + (mv ? Math.sin(time * 1.3) * .015 : 0), cx[2](p));
+  look.set(lx[0](p), lx[1](p), lx[2](p)); camera.lookAt(look);
+  { const op = sm(.14, .24, p); S.doors[0].rotation.y = -op * 1.55; S.doors[1].rotation.y = op * 1.55; }
+  S.bulbs.forEach(b => { b.rotation.z = mv ? Math.sin(time * .8 + b.userData.i) * .03 : 0; b.rotation.x = mv ? Math.cos(time * .7 + b.userData.i) * .02 : 0; });
+  S.props.forEach((o, i) => { o.rotation.y = time * .5 * mv + i; });
+  S.steam.forEach((g, gi) => (g.userData.steam || []).forEach((s, j) => { const u = ((time * .35 + j * .33 + gi * .2) % 1); s.position.y = 1.4 + u * 1.1; s.position.x = Math.sin(u * 6 + j) * .08; s.material.opacity = Math.sin(u * Math.PI) * .22 * mv; s.scale.setScalar(.7 + u * 1.5); }));
+  if (bzSprite) { bzSprite.position.y = 2.4 + (mv ? Math.sin(time * 2) * .05 : 0); bzSprite.lookAt(camera.position.x, bzSprite.position.y, camera.position.z); }
+  S.neon.material.opacity = 1; if (mv) S.neon.material.opacity = .92 + Math.sin(time * 7) * .04 * (Math.sin(time * .5) > .96 ? 4 : 1);
+  for (let i = 0; i < S.seed.length; i++) { S.pp[i * 3 + 1] += mv * dt * .04 * (.4 + S.seed[i]); if (S.pp[i * 3 + 1] > 3.6) S.pp[i * 3 + 1] = .4; }
+  S.dust.geometry.attributes.position.needsUpdate = true;
+  setCap(p);
+  $('#prog').style.setProperty('--p', p.toFixed(3));
+}
+function resize({ camera, portrait }) { camera.fov = portrait ? 66 : 52; camera.updateProjectionMatrix(); }
+
+const stage = await createStage(THREE, { canvas: $('#gl'), setup, frame, resize, fov: 52, near: .3, far: 220 });
+if (!stage) { const upd = () => { const b = story.getBoundingClientRect(); setCap(clamp(-b.top / Math.max(1, b.height - innerHeight))); }; addEventListener('scroll', upd, { passive: true }); upd(); }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" role="img" aria-label="Bizco, la mascota de La Bizcotela">
+<ellipse cx="150" cy="340" rx="82" ry="11" fill="#3f4a35" opacity=".22"/>
+<g class="legs"><rect x="108" y="296" width="30" height="36" rx="13" fill="#B87A33"/><rect x="162" y="296" width="30" height="36" rx="13" fill="#B87A33"/><ellipse cx="120" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><ellipse cx="180" cy="333" rx="22" ry="9" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/></g>
+<path d="M66 252 H234 L214 308 Q150 322 86 308 Z" fill="#6D7961"/>
+<g stroke="#F4EAD6" stroke-width="3" opacity=".55" fill="none"><path d="M92 254 L100 310"/><path d="M118 254 L122 314"/><path d="M146 254 V316"/><path d="M174 254 L178 314"/><path d="M202 254 L200 310"/></g>
+<path d="M56 258 Q46 128 150 118 Q254 128 244 258 Z" fill="#E0A04A" stroke="#B87A33" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 160 Q96 134 130 128" stroke="#F3C27A" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M64 196 Q66 140 150 128 Q234 140 236 196 q-12 20-25 2 q-10 24-23 0 q-12 22-24 0 q-11 24-24 0 q-12 22-24 0 q-11 18-24 -1 q-12 16-18 -1 Z" fill="#FBF4E4" stroke="#E6D7B6" stroke-width="3" stroke-linejoin="round"/>
+<g class="hat"><rect x="104" y="98" width="92" height="30" rx="8" fill="#6D7961"/><circle cx="116" cy="84" r="27" fill="#8A9A7C"/><circle cx="150" cy="70" r="34" fill="#93A486"/><circle cx="184" cy="84" r="27" fill="#8A9A7C"/><path d="M104 112 H196" stroke="#F4EAD6" stroke-width="3" opacity=".6"/><path d="M138 52 Q150 44 164 54" stroke="#B8C7AA" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<g class="eyes"><ellipse cx="122" cy="208" rx="9" ry="12" fill="#2a1a10"/><ellipse cx="178" cy="208" rx="9" ry="12" fill="#2a1a10"/><circle cx="125" cy="203" r="3.4" fill="#fff"/><circle cx="181" cy="203" r="3.4" fill="#fff"/></g>
+<ellipse cx="100" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/><ellipse cx="200" cy="228" rx="12" ry="7.5" fill="#F29A8A" opacity=".7"/>
+<path d="M134 226 Q150 246 166 226 Q150 232 134 226 Z" fill="#7A2C24" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="150" cy="276" r="19" fill="#F4EAD6" stroke="#6D7961" stroke-width="3"/><text x="147" y="285" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#3f4a35">B<tspan fill="#7A2C24">.</tspan></text>
+<g class="wave"><path d="M56 222 Q30 214 24 176" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="23" cy="168" r="13" fill="#F4EAD6" stroke="#B87A33" stroke-width="3"/></g>
+<g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+</svg>
