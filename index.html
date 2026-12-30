@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<style>html{overflow-anchor:none}
+<script>try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);addEventListener('pageshow',e=>{if(e.persisted)location.reload()})</script><style>html{overflow-anchor:none}
 /* precarga + cookies */
 #pre{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#6d7961;color:#f4ead6;transition:opacity .6s ease,visibility .6s;text-align:center}
 #pre.out{opacity:0;visibility:hidden;pointer-events:none}
@@ -571,8 +571,10 @@ new IntersectionObserver(([e])=>$('.sdots').classList.toggle('off',!e.isIntersec
  body.addEventListener('click', () => { hop(); say(lines[Math.floor(Math.random() * lines.length)], 2800, true); });
  body.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); body.click(); } });
  const story = $('#recorrido'), plat = $('#platos');
- function loop() { const H = innerHeight, size = el.offsetHeight || 130, max = H - size - 18, p = scrollY / Math.max(1, document.documentElement.scrollHeight - H);
-  ty = Math.min(max, Math.max(84, 90 + (max - 90) * (.5 - .5 * Math.cos(p * Math.PI * 2 * 1.5)) * .9)); y += (ty - y) * (reduce ? 1 : .07); el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+ function loop() { const vv = window.visualViewport, z = vv ? vv.scale : 1, H = vv ? vv.height : innerHeight, size = (el.offsetHeight || 130) / z, max = H - size - 18 / z, p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  ty = Math.min(max, Math.max(84 / z, 90 / z + (max - 90 / z) * (.5 - .5 * Math.cos(p * Math.PI * 2 * 1.5)) * .9)); y += (ty - y) * (reduce ? 1 : .07);
+  const ox = vv ? vv.offsetLeft + vv.width - document.documentElement.clientWidth : 0, oy = vv ? vv.offsetTop : 0;
+  el.style.transformOrigin = '100% 0'; el.style.transform = `translate3d(${ox.toFixed(1)}px,${(y + oy).toFixed(1)}px,0) scale(${(1 / z).toFixed(3)})`;
   const dy = Math.abs(scrollY - lastSY); lastSY = scrollY; if (dy > 1.5) { el.classList.add('walk'); clearTimeout(wt); wt = setTimeout(() => el.classList.remove('walk'), 220); }
   const sb = story.getBoundingClientRect().bottom, pr = plat.getBoundingClientRect(), inPlat = pr.top < H * .6 && pr.bottom > H * .4;
   el.classList.toggle('on', sb < H * .9 && !inPlat); requestAnimationFrame(loop); }
