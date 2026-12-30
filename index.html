@@ -297,7 +297,7 @@ footer .mb{width:70px}
 <g class="cup"><path d="M244 226 Q262 238 266 246" stroke="#B87A33" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M252 232 h34 v28 q0 14 -17 14 q-17 0 -17 -14 Z" fill="#FBF6EA" stroke="#6D7961" stroke-width="3"/><path d="M286 240 q14 2 12 14 q-2 10 -14 8" stroke="#6D7961" stroke-width="3" fill="none"/><rect x="254" y="236" width="30" height="8" fill="#5a3418"/><path d="M262 224 q-6 -10 0 -18 M274 224 q-6 -10 0 -18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
 </svg>
 </div><h1>La Bizcotela</h1><p>Horneando tu mesa…</p><div class="bar"><b id="prb"></b></div><div class="pct" id="prp">0%</div></div></div>
-<div id="ck" role="dialog" aria-label="Aviso de cookies" aria-live="polite"><b>Cookies, sin vueltas</b><p>Guardamos tu pedido en este dispositivo y, si aceptas, cargamos el mapa de Google (que puede usar sus propias cookies). No usamos publicidad ni seguimiento.</p><div class="r"><button class="ok" id="ckA" type="button">Aceptar</button><button id="ckN" type="button">Solo necesarias</button></div></div>
+<div id="ck" role="dialog" aria-label="Aviso de cookies" aria-live="polite"><b>Cookies, sin vueltas</b><p>Si aceptas, cargamos el mapa de Google (que puede usar sus propias cookies) y recordamos tu elección. No usamos publicidad ni seguimiento. Tu pedido no se guarda: al actualizar la página empieza de cero.</p><div class="r"><button class="ok" id="ckA" type="button">Aceptar</button><button id="ckN" type="button">Solo necesarias</button></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="prog" id="prog"></div>
 <header class="nav">
@@ -488,7 +488,8 @@ const MENU={
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const cart=JSON.parse(localStorage.getItem('bz_cart')||'{}');let cur=Object.keys(MENU)[0];
+try{localStorage.removeItem('bz_cart')}catch(e){}
+const cart={};let cur=Object.keys(MENU)[0];
 const tabs=$('#tabs'),menu=$('#menu');
 Object.keys(MENU).forEach((k,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=k;b.setAttribute('role','tab');b.onclick=()=>{cur=k;$$('.tab').forEach(t=>t.classList.toggle('on',t===b));draw()};tabs.append(b)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -498,7 +499,7 @@ function upd(){const it=Object.values(cart).filter(i=>i.q>0);const n=it.reduce((
  $('#cartul').innerHTML=it.map(i=>`<li><span>${i.q} × ${esc(i.n)}</span><span class="qty"><button data-n="${esc(i.n)}" data-d="-1" aria-label="Quitar uno">−</button> <button data-n="${esc(i.n)}" data-d="1" aria-label="Agregar uno">+</button></span></li>`).join('');
  $$('#cartul button').forEach(b=>b.onclick=()=>{const c=cart[b.dataset.n];c.q=Math.max(0,c.q+ +b.dataset.d);upd()});
  const lines=it.map(i=>`• ${i.q} × ${i.n}${i.p!=null?' (S/ '+i.p+')':''}`).join('\n');
- try{if(localStorage.getItem('bz_consent')!=='min')localStorage.setItem('bz_cart',JSON.stringify(cart))}catch(e){}
+ 
  $('#cwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola La Bizcotela, quiero pedir:\n'+lines+'\nTotal de referencia: S/ '+$('#ct').textContent+'\n¿Me confirman disponibilidad?')}
 $('#cclear').onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);upd()};
 if(!/norun/.test(location.search)){}
@@ -516,7 +517,7 @@ draw();
  const L=(k)=>{try{return localStorage.getItem(k)}catch(e){return null}};
  const ck=$('#ck'),mapask=$('#mapask'),ifr=$('.map iframe');
  const loadMap=()=>{if(!ifr||!ifr.dataset.src)return;ifr.src=ifr.dataset.src;ifr.removeAttribute('data-src');ifr.hidden=false;mapask&&(mapask.hidden=true)};
- const setC=v=>{try{localStorage.setItem('bz_consent',v)}catch(e){}ck.classList.remove('show');if(v==='all')loadMap();else{try{localStorage.removeItem('bz_cart')}catch(e){}}};
+ const setC=v=>{try{localStorage.setItem('bz_consent',v)}catch(e){}ck.classList.remove('show');if(v==='all')loadMap();};
  $('#ckA').onclick=()=>setC('all');$('#ckN').onclick=()=>setC('min');$('#mapbtn').onclick=loadMap;
  const c=L('bz_consent');if(c==='all')loadMap();else if(!c)setTimeout(()=>ck.classList.add('show'),2200);
 })();
